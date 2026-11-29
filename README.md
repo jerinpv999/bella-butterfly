@@ -2,7 +2,7 @@
 
 ## Deploy
 
-Every push to `main` publishes `bella.html` to GitHub Pages through [the deploy workflow](.github/workflows/deploy.yml).
+Every push to `main` publishes `index.html` to GitHub Pages through [the deploy workflow](.github/workflows/deploy.yml).
 
 One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 

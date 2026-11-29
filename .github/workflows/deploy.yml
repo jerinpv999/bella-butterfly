@@ -24,12 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Publish only the page. It is served at the site root and at /bella.html.
+      # Publish only the page.
       - name: Prepare site
         run: |
           mkdir _site
-          cp bella.html _site/index.html
-          cp bella.html _site/bella.html
+          cp index.html _site/
 
       - uses: actions/configure-pages@v6
 
