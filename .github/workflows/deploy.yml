@@ -24,11 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Publish only the page.
+      # Publish only the app files.
       - name: Prepare site
         run: |
           mkdir _site
-          cp index.html _site/
+          cp -r index.html manifest.webmanifest sw.js icons _site/
 
       - uses: actions/configure-pages@v6
 
