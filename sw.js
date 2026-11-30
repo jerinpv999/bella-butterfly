@@ -1,11 +1,11 @@
 // Offline support for Bella. Change VERSION whenever the cached file list changes.
-const VERSION = 'v1';
+const VERSION = 'v2';
 // Other sites on the same github.io origin share cache storage, so use our own prefix.
 const PREFIX = 'bella-';
 const CACHE = PREFIX + VERSION;
 
 const THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap';
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap';
 
 // The game cannot start without these.
 const REQUIRED = [

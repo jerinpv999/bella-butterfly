@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, playful, gentle — a friend for small children
    IDEA: a sunny garden picture book where the butterfly talks to you
@@ -107,6 +107,20 @@ form{display:flex;gap:8px}
 .quiz{margin-top:10px;padding:10px 12px;border-radius:18px;background:var(--chip)}.qq{margin:0;font-size:18px;font-weight:600}
 .pbtn.right{background:#58b947;color:#fff;border-color:#58b947}.pbtn.wrong{opacity:.45}
 @media(max-width:600px){.passage{font-size:20px;line-height:1.6}}
+.dv{font-family:"Baloo 2","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif}
+.htabs{margin-bottom:10px}.htabs button{padding:6px 4px;font-size:13px}.htabs .dv{display:block;font-size:17px;line-height:1.1}
+#hbody .seg{margin-bottom:8px}
+.hcard{display:flex;gap:14px;align-items:center;margin:4px 0}
+.hbig{width:104px;height:104px;flex:none;border-radius:24px;background:var(--chip);display:grid;place-items:center;font-size:68px;font-weight:700;line-height:1;color:var(--acc2);padding-top:10px}
+.hrom{font-size:20px;font-weight:600}.hex{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:700;margin-top:2px}.hpic{font-size:30px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.hl{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;font-weight:700;padding:4px 0 0;line-height:1}
+.hl.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tracewrap{display:flex;justify-content:center;margin:6px 0}
+#trace{background:#fffaf2;border-radius:20px;border:2px solid var(--line);touch-action:none;max-width:100%}
+.htile{width:auto;min-width:56px;padding:4px 10px 0;font-size:26px}
+#hslots span{font-size:26px;padding-top:6px}
+.hn{font-size:13px;margin-top:10px}
 .mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mic.live{animation:pulse 1.1s infinite}.mic.nudge{animation:hop .6s 2}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,138,28,.6)}100%{box-shadow:0 0 0 16px rgba(240,138,28,0)}}
@@ -117,6 +131,47 @@ form{display:flex;gap:8px}
 @media(prefers-reduced-motion:reduce){#bubble{transition:none}.mic.live,.slots.win span,.tile.no,.lt{animation:none;transition:none}}
 #cover{overflow:auto}
 .install{margin-top:14px}.install .ms{margin:0}
+/* Hindi pronunciation practice */
+.htip{margin:8px 0 0;padding:8px 12px;border-radius:14px;background:var(--chip);font-size:15px;line-height:1.35}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.opt{min-height:72px;border-radius:18px;border:3px solid var(--line);background:var(--chip);color:var(--ink);font-size:34px;font-weight:700;line-height:1.2;padding:6px 4px 2px}
+.opt.right{background:#58b947;border-color:#58b947;color:#fff}.opt.wrong{opacity:.4}
+.opt:focus-visible,.hl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{overscroll-behavior:contain}
+/* short screens: make room for the writing box and its buttons */
+@media(max-height:600px){.tracenote{display:none}.tracewrap{margin:4px 0}}
+@media(max-height:400px){.ph{margin-bottom:2px}.x{width:36px;height:36px}.htabs{margin-bottom:4px}}
+/* phones held upright: an open activity gets the room the question chips used */
+@media(max-width:600px) and (orientation:portrait){
+  body:has(#panel:not([hidden])) :is(#you,.chips){display:none}
+  .panel{max-height:calc(100% - var(--dock,90px) - 172px)}
+  .htabs button{font-size:11px;padding:5px 1px}.htabs .dv{font-size:15px}
+  .hbig{width:84px;height:84px;font-size:52px}.hrom{font-size:17px}.hex{font-size:20px}
+}
+@media(max-width:600px) and (orientation:portrait) and (max-height:700px){
+  body:has(#panel:not([hidden])) .badge{display:none}
+  body:has(#panel:not([hidden])) .top{justify-content:flex-end}
+  .panel{max-height:calc(100% - var(--dock,90px) - 132px)}
+  #bubble{font-size:15px;padding:10px 14px}
+}
+@media(max-height:700px){
+  .card{padding:18px 20px}.card h2{font-size:28px}.card p{margin-bottom:10px}.micperm{margin-bottom:10px}.install{margin-top:10px}
+}
+/* phones held sideways: activity on the right, questions on the left */
+@media(orientation:landscape) and (max-height:500px){
+  .top{top:8px;left:8px;right:8px}
+  .badge{padding:6px 12px 8px;border-radius:18px}.badge h1{font-size:16px}.badge p,.note,#you{display:none}.bar{width:80px}
+  .dock{bottom:8px;padding:8px;border-radius:22px}.chips{padding-bottom:6px}.chip{font-size:15px}
+  #bubble{font-size:15px;padding:10px 14px;max-width:min(320px,44vw)}
+  .panel{top:8px;bottom:8px;left:auto;right:8px;width:calc(50% - 12px);max-height:none;padding:10px 12px 12px}
+  body:has(#panel:not([hidden])) .dock{left:8px;transform:none;width:calc(50% - 12px)}
+  body:has(#panel:not([hidden])) .top{right:calc(50% + 4px)}
+  .htabs button{font-size:11px;padding:4px 1px}.htabs .dv{font-size:15px}
+  .card{padding:10px 20px;border-radius:24px;max-width:min(560px,94vw);margin:6px 0}
+  .card h2{font-size:22px;margin-bottom:2px}.card p{margin-bottom:6px;font-size:14px}.card .ms{font-size:12px;margin:2px 0 0}
+  .nl{font-size:15px;margin-bottom:2px}#kname{font-size:17px;min-height:44px;padding:6px 12px;margin-bottom:6px}
+  .micperm{margin-bottom:6px}.go{min-height:44px;font-size:18px;padding:8px 24px}.install{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -420,6 +475,7 @@ const intents = [
   [/how (?:do|to|can) (?:you |i )?(?:say|pronounce) (?:the word )?([a-z]+)|\bpronounce (?:the word )?([a-z]{2,})/, m => 'SPELL:' + (m[1] || m[2])],
   [/stor(y|ies)|\btale\b|once upon/, () => 'STORY'],
   [/\bsing\b|song|music|singing/, () => 'SONG'],
+  [/hindi|हिंदी|हिन्दी|devanagari|varnamala|वर्णमाला|swar|vyanjan|uchcharan|उच्चारण/, () => 'HINDI'],
   [/\bread|reading|book|practi[cs]e reading/, () => 'READ'],
   [/spell|word|learn|pronoun|\bread|\babc\b|alphabet|letter|phonics/, () => 'WORDS'],
   [/\bmy name is (\w+)|\bcall me (\w+)|^(?:i am|i'm|im) (\w+)\W*$/, m => { const n = cleanName(m[1] || m[2] || m[3]); if (!n) return null; const old = kidName; setName(n); awaitingName = false; spinT = 1; return old && old !== n ? `Okay! From now on I'll call you ${n}. Hello, ${n}!` : `Hello ${n}! What a lovely name. I'll remember it forever, ${n}!`; }],
@@ -475,6 +531,7 @@ async function answer(text) {
       if (r === 'SONG') { songPicker(); return say("I love singing! Pick a song and let's sing together!"); }
       if (r === 'WORDS') { wordsOpen(); return; }
       if (r === 'READ') { readOpen(); return; }
+      if (r === 'HINDI') { hindiOpen(/listen|suno|pronounc|uchcharan|उच्चारण/.test(t) ? 'listen' : /writ|trace|likh/.test(t) ? 'write' : /read|padh/.test(t) ? 'read' : /word|shabd/.test(t) ? 'words' : 'letters'); return; }
       if (r.startsWith && r.startsWith('SPELL:')) { wordsOpen(r.slice(6)); return; }
       if (r === 'EAT') return eat();
       if (r === 'DANCE') return dance();
@@ -574,9 +631,10 @@ function bubbleSet(text, ms = 2500) {
 const panel = $('panel'), pbody = $('pbody');
 let panelOpen = false, activity = null, actRun = 0;
 function openPanel(title, html) {
+  micState.lang = null; micState.onFinal = null; micState.onInterim = null;
   $('ptitle').textContent = title; pbody.innerHTML = html; panel.hidden = false; panelOpen = true;
 }
-function closePanel() { stopActivity(); wordRun++; readRun++; micState.onInterim = null; panel.hidden = true; panelOpen = false; pbody.innerHTML = ''; }
+function closePanel() { stopActivity(); wordRun++; readRun++; hRun++; micState.lang = null; micState.onInterim = null; panel.hidden = true; panelOpen = false; pbody.innerHTML = ''; }
 $('pclose').addEventListener('click', closePanel);
 function stopActivity() {
   if (!activity) return;
@@ -879,6 +937,7 @@ async function tileTap(btn) {
 }
 pbody.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (hindiClick(b)) return;
   lastTalk = performance.now();
   if (b.dataset.story) return tellStory(b.dataset.story === 'r' ? pick(STORIES) : STORIES[+b.dataset.story]);
   if (b.dataset.song) return singSong(b.dataset.song === 'r' ? pick(SONGS) : SONGS[+b.dataset.song]);
@@ -1004,6 +1063,385 @@ function readClick(b) {
   return true;
 }
 
+// ================= HINDI GARDEN: letters, writing, words, reading =================
+let hiVoice = null;
+function pickHi() { if (!('speechSynthesis' in window)) return; hiVoice = speechSynthesis.getVoices().find(v => /^hi(-|_|$)/i.test(v.lang)) || null; }
+pickHi(); if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', pickHi);
+function speakHi(text, { rate = 0.8, pitch = 1.35 } = {}) {
+  return new Promise(res => {
+    if (!voiceOn || !('speechSynthesis' in window)) return setTimeout(res, 500 + text.length * 90);
+    try {
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; if (hiVoice) u.voice = hiVoice; u.rate = rate; u.pitch = pitch;
+      let done = false; const fin = () => { if (!done) { done = true; res(); } };
+      u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); setTimeout(fin, 3000 + text.length * 160);
+    } catch (e) { res(); }
+  });
+}
+const SWAR = [['अ', 'a', 'अनानास', 'anaanaas', 'pineapple', '🍍'], ['आ', 'aa', 'आम', 'aam', 'mango', '🥭'], ['इ', 'i', 'इंजन', 'injan', 'engine', '🚂'], ['ई', 'ee', 'ईंट', 'eent', 'brick', '🧱'],
+  ['उ', 'u', 'उल्लू', 'ullu', 'owl', '🦉'], ['ऊ', 'oo', 'ऊन', 'oon', 'wool', '🧶'], ['ए', 'e', 'एक', 'ek', 'one', '1️⃣'], ['ऐ', 'ai', 'ऐनक', 'ainak', 'glasses', '👓'],
+  ['ओ', 'o', 'ओस', 'os', 'dew', '💧'], ['औ', 'au', 'औरत', 'aurat', 'woman', '👩'], ['अं', 'an', 'अंगूर', 'angoor', 'grapes', '🍇'], ['अः', 'ah', '', '', '', '']];
+const VYANJAN = [['क', 'ka', 'कमल', 'kamal', 'lotus', '🪷'], ['ख', 'kha', 'खरगोश', 'khargosh', 'rabbit', '🐇'], ['ग', 'ga', 'गमला', 'gamla', 'flower pot', '🪴'], ['घ', 'gha', 'घड़ी', 'ghadi', 'watch', '⌚'], ['ङ', 'nga', '', '', '', ''],
+  ['च', 'cha', 'चम्मच', 'chammach', 'spoon', '🥄'], ['छ', 'chha', 'छतरी', 'chhatri', 'umbrella', '☂️'], ['ज', 'ja', 'जहाज़', 'jahaaz', 'ship', '🚢'], ['झ', 'jha', 'झंडा', 'jhanda', 'flag', '🚩'], ['ञ', 'nya', '', '', '', ''],
+  ['ट', 'ta', 'टमाटर', 'tamaatar', 'tomato', '🍅'], ['ठ', 'tha', 'ठेला', 'thela', 'cart', '🛒'], ['ड', 'da', 'डमरू', 'damroo', 'small drum', '🥁'], ['ढ', 'dha', 'ढोल', 'dhol', 'big drum', '🪘'], ['ण', 'na', '', '', '', ''],
+  ['त', 'ta', 'तितली', 'titli', 'butterfly', '🦋'], ['थ', 'tha', 'थैला', 'thaila', 'bag', '👜'], ['द', 'da', 'दवात', 'davaat', 'ink pot', '✒️'], ['ध', 'dha', 'धनुष', 'dhanush', 'bow', '🏹'], ['न', 'na', 'नल', 'nal', 'tap', '🚰'],
+  ['प', 'pa', 'पतंग', 'patang', 'kite', '🪁'], ['फ', 'pha', 'फल', 'phal', 'fruit', '🍎'], ['ब', 'ba', 'बतख', 'batakh', 'duck', '🦆'], ['भ', 'bha', 'भालू', 'bhaaloo', 'bear', '🐻'], ['म', 'ma', 'मछली', 'machhli', 'fish', '🐟'],
+  ['य', 'ya', 'यो-यो', 'yo-yo', 'yo-yo', '🪀'], ['र', 'ra', 'रोटी', 'roti', 'roti', '🫓'], ['ल', 'la', 'लाल', 'laal', 'red', '🔴'], ['व', 'va', 'वन', 'van', 'forest', '🌳'],
+  ['श', 'sha', 'शेर', 'sher', 'lion', '🦁'], ['ष', 'sha', 'षट्कोण', 'shatkon', 'hexagon', '⬡'], ['स', 'sa', 'सेब', 'seb', 'apple', '🍎'], ['ह', 'ha', 'हाथी', 'haathi', 'elephant', '🐘'],
+  ['क्ष', 'ksha', '', '', '', ''], ['त्र', 'tra', 'त्रिशूल', 'trishool', 'trident', '🔱'], ['ज्ञ', 'gya', '', '', '', '']];
+const HWORDS = [['तितली', 'ति-त-ली', 'titli', 'butterfly', '🦋'], ['फूल', 'फू-ल', 'phool', 'flower', '🌸'], ['शहद', 'श-ह-द', 'shahad', 'honey', '🍯'], ['पत्ता', 'प-त्ता', 'patta', 'leaf', '🍃'],
+  ['पेड़', 'पे-ड़', 'ped', 'tree', '🌳'], ['सूरज', 'सू-र-ज', 'sooraj', 'sun', '☀️'], ['चाँद', 'चाँ-द', 'chaand', 'moon', '🌙'], ['तारा', 'ता-रा', 'taara', 'star', '⭐'],
+  ['बारिश', 'बा-रि-श', 'baarish', 'rain', '🌧️'], ['सेब', 'से-ब', 'seb', 'apple', '🍎'], ['आम', 'आ-म', 'aam', 'mango', '🥭'], ['कुत्ता', 'कु-त्ता', 'kutta', 'dog', '🐶'],
+  ['बिल्ली', 'बि-ल्ली', 'billi', 'cat', '🐱'], ['मछली', 'म-छ-ली', 'machhli', 'fish', '🐟'], ['हाथी', 'हा-थी', 'haathi', 'elephant', '🐘'], ['पानी', 'पा-नी', 'paani', 'water', '💧'],
+  ['घर', 'घ-र', 'ghar', 'house', '🏠'], ['किताब', 'कि-ता-ब', 'kitaab', 'book', '📖'], ['गेंद', 'गें-द', 'gend', 'ball', '⚽'], ['मोर', 'मो-र', 'mor', 'peacock', '🦚']];
+// UKG words without matras: [word, parts, sound, meaning, picture]
+const HW2 = [['घर', 'घ-र', 'ghar', 'house', '🏠'], ['जल', 'ज-ल', 'jal', 'water', '💧'], ['फल', 'फ-ल', 'phal', 'fruit', '🍎'], ['नल', 'न-ल', 'nal', 'tap', '🚰'],
+  ['बस', 'ब-स', 'bas', 'bus', '🚌'], ['वन', 'व-न', 'van', 'forest', '🌳'], ['कप', 'क-प', 'kap', 'cup', '☕'], ['टब', 'ट-ब', 'tab', 'tub', '🛁'],
+  ['खत', 'ख-त', 'khat', 'letter', '✉️'], ['दस', 'द-स', 'das', 'ten', '🔟'], ['धन', 'ध-न', 'dhan', 'money', '💰'], ['रथ', 'र-थ', 'rath', 'chariot', '🛞']];
+const HW3 = [['कमल', 'क-म-ल', 'kamal', 'lotus', '🪷'], ['मगर', 'म-ग-र', 'magar', 'crocodile', '🐊'], ['नमक', 'न-म-क', 'namak', 'salt', '🧂'], ['महल', 'म-ह-ल', 'mahal', 'palace', '🏰'],
+  ['बटन', 'ब-ट-न', 'batan', 'button', '🔘'], ['कलम', 'क-ल-म', 'kalam', 'pen', '🖊️'], ['बतख', 'ब-त-ख', 'batakh', 'duck', '🦆'], ['सड़क', 'स-ड़-क', 'sadak', 'road', '🛣️'],
+  ['मटर', 'म-ट-र', 'matar', 'peas', '🫛'], ['शहद', 'श-ह-द', 'shahad', 'honey', '🍯'], ['गगन', 'ग-ग-न', 'gagan', 'sky', '🌌'], ['नयन', 'न-य-न', 'nayan', 'eyes', '👀']];
+const HSETS = { two: ['2 अक्षर', HW2], three: ['3 अक्षर', HW3], more: ['और More', HWORDS] };
+// how to make each sound, in words a grown-up can read to a child
+const HTIPS = (() => {
+  const t = {};
+  const add = (letters, tip) => letters.split(' ').forEach(l => { t[l] = (t[l] ? t[l] + ' ' : '') + tip; });
+  add('क ख ग घ ङ', 'Make the sound at the back of your mouth.');
+  add('च छ ज झ ञ', 'Press the middle of your tongue to the top of your mouth.');
+  add('ट ठ ड ढ ण', 'Curl your tongue back and tap the top of your mouth.');
+  add('त थ द ध न', 'Touch your tongue to your top teeth.');
+  add('प फ ब भ म', 'Close your lips, then open them.');
+  add('ख घ छ झ ठ ढ थ ध फ भ', 'Let out a puff of air!');
+  add('ङ ञ ण न म', 'Let it hum in your nose.');
+  Object.assign(t, { 'अ': 'Open your mouth a little. A short sound.', 'आ': 'Open your mouth wide. A long sound.', 'इ': 'Smile. A short sound.', 'ई': 'Smile and hold it long.',
+    'उ': 'Make your lips round. A short sound.', 'ऊ': 'Make your lips round and hold it long.', 'ए': 'Smile a little and say “ay”.', 'ऐ': 'Open a bit wider and say “ai”.',
+    'ओ': 'Round your lips and say “oh”.', 'औ': 'Open round lips and say “au”.', 'अं': 'Finish with a hum in your nose.', 'अः': 'Finish with a soft breath.',
+    'य': 'Let your tongue glide, like “yes”.', 'र': 'Flick the tip of your tongue.', 'ल': 'Touch your tongue tip behind your top teeth.', 'व': 'Bring your bottom lip close to your top teeth.',
+    'श': 'Say a soft “shh”.', 'ष': 'Say “sh” with your tongue curled back.', 'स': 'Hiss like a little snake.', 'ह': 'Breathe out gently.',
+    'क्ष': 'Say क and ष together.', 'त्र': 'Say त and र together.', 'ज्ञ': 'Usually said like “gya”.' });
+  return t;
+})();
+// compare what the microphone heard, forgiving dots and spaces
+const hnorm = s => s.normalize('NFD').replace(/[\u093C\s।,.!?-]/g, '').replace(/\u0901/g, '\u0902');
+const HREADS = [
+  { title: 'तितली', en: 'The Butterfly', text: 'यह तितली है। तितली के पंख लाल हैं। तितली फूल पर बैठी है। तितली रस पीती है।',
+    mean: 'This is a butterfly. The butterfly’s wings are red. The butterfly is sitting on a flower. The butterfly drinks nectar.', q: ['तितली कहाँ बैठी है?', 'Where is the butterfly sitting?', ['फूल पर', 'पेड़ पर', 'घर में'], 0] },
+  { title: 'मेरी बिल्ली', en: 'My Cat', text: 'यह मेरा घर है। घर में एक बिल्ली है। बिल्ली दूध पीती है। मुझे बिल्ली अच्छी लगती है।',
+    mean: 'This is my house. There is a cat in the house. The cat drinks milk. I like the cat.', q: ['बिल्ली क्या पीती है?', 'What does the cat drink?', ['पानी', 'दूध', 'रस'], 1] },
+  { title: 'बारिश', en: 'Rain', text: 'आसमान में बादल हैं। टप टप बारिश हुई। मोर नाचने लगा। बच्चे खुश हो गए।',
+    mean: 'There are clouds in the sky. Pitter-patter, it rained. The peacock started dancing. The children became happy.', q: ['कौन नाचने लगा?', 'Who started dancing?', ['बिल्ली', 'मोर', 'हाथी'], 1] },
+  { title: 'मीठा आम', en: 'Sweet Mango', text: 'गर्मी में आम आते हैं। आम पीला होता है। आम मीठा होता है। मुझे आम बहुत पसंद है।',
+    mean: 'Mangoes come in summer. The mango is yellow. The mango is sweet. I like mangoes very much.', q: ['आम कैसा होता है?', 'How does a mango taste?', ['मीठा', 'खट्टा', 'कड़वा'], 0] }];
+const SHABASH = () => pick([`शाबाश${kidName ? ' ' + kidName : ''}!`, 'बहुत अच्छे!', 'वाह! बहुत बढ़िया!']);
+let hTab = 'letters', hSet = 'swar', hLi = 0, hWi = 0, hRi = 0, hRun = 0, hFilled = 0, hMean = false;
+let hWSet = 'two', hPlaying = false, hQSet = 'swar', hAns = '', hOpts = [], hSolved = false;
+const hWList = () => HSETS[hWSet][1];
+const hWord = () => hWList()[hWi % hWList().length];
+// leaving a screen stops its speech and any microphone request
+function hStop() { hPlaying = false; micState.lang = null; micState.onFinal = null; micState.onInterim = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); return ++hRun; }
+// "Say it": the child repeats, and the microphone checks when there is one
+async function hSayIt(show, sound, accept) {
+  const run = hStop();
+  if (hTab === 'letters') hLettersView();
+  if (micState.usable && !micState.blocked) {
+    await speakHi(show, { rate: 0.65 }); if (run !== hRun) return;
+    await say(`Your turn${nm()}! Hold the microphone and say ${sound}.`); if (run !== hRun) return;
+    micState.lang = 'hi-IN';
+    micState.onFinal = heard => {
+      micState.lang = null;
+      const h = hnorm(heard);
+      if (accept.some(([a, whole]) => whole ? h === hnorm(a) : h.includes(hnorm(a)))) { stars++; updStars(); spinT = 1; speakHi(SHABASH()); bubbleSet(`${SHABASH()} You said ${show}!`, 3000); }
+      else say(`Good try${nm()}! Listen once more, then try again.`).then(() => { if (run === hRun) speakHi(show, { rate: 0.55 }); });
+    };
+    flashMic();
+  } else {
+    await say(`Say it with me${nm()}! Listen, then you say it.`); if (run !== hRun) return;
+    await speakHi(show, { rate: 0.6 }); await wait(2200); if (run !== hRun) return;
+    speakHi(SHABASH()); bubbleSet(`${SHABASH()} Great job saying ${sound}!`, 3000);
+  }
+}
+const hList = () => hSet === 'swar' ? SWAR : VYANJAN;
+const noHiNote = () => hiVoice ? '' : '<p class="pnote hn">No Hindi voice was found on this device, so Bella may say Hindi with an English accent. Chrome on Android and Windows usually has one.</p>';
+function hindiOpen(tab) {
+  stopActivity(); hRun++; if (tab) hTab = tab;
+  const tabs = [['letters', 'अक्षर', 'Letters'], ['listen', 'सुनो', 'Listen'], ['write', 'लिखो', 'Write'], ['words', 'शब्द', 'Words'], ['read', 'पढ़ो', 'Read']];
+  openPanel('हिंदी Garden', `<div class="seg htabs">${tabs.map(([k, h, e]) => `<button class="${hTab === k ? 'on' : ''}" data-htab="${k}"><span class="dv">${h}</span> ${e}</button>`).join('')}</div><div id="hbody"></div>${noHiNote()}`);
+  ({ letters: hLetters, listen: hListen, write: hWrite, words: hWords, read: hRead })[hTab]();
+}
+// ---- letters
+function hLetters() { hStop(); hLettersView(); hLetterHear(); }
+function hLettersView() {
+  const L = hList(), [ch, rom, w, wr, mean, pic] = L[hLi % L.length];
+  $('hbody').innerHTML = `
+    <div class="seg"><button class="${hSet === 'swar' ? 'on' : ''}" data-hset="swar"><span class="dv">स्वर</span> Vowels</button><button class="${hSet === 'vyanjan' ? 'on' : ''}" data-hset="vyanjan"><span class="dv">व्यंजन</span> Consonants</button></div>
+    <div class="hcard"><div class="hbig dv">${ch}</div><div><div class="hrom">“${rom}”</div>
+      ${w ? `<div class="hex"><span class="hpic" aria-hidden="true">${pic}</span><span class="dv">${ch} से ${w}</span></div><div class="pnote">${ch} se ${wr} — ${mean}</div>` : '<div class="pnote">This letter is mostly used inside other words.</div>'}</div></div>
+    <p class="htip"><span aria-hidden="true">👄</span> ${HTIPS[ch] || ''}</p>
+    <div class="prow wrap"><button class="pbtn" data-h="lhear">Hear it</button><button class="pbtn" data-h="lsay">Say it</button><button class="pbtn" data-h="lall">${hPlaying ? 'Stop' : 'Play all'}</button><button class="pbtn" data-h="lwrite">Write it</button></div>
+    <div class="hgrid">${L.map((x, i) => `<button class="hl dv ${i === hLi % L.length ? 'on' : ''}" data-hli="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('')}</div>
+    <div class="wfoot"><button class="pbtn alt" data-h="lprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="lnext">Next letter</button></div>`;
+}
+async function hPlayAll() {
+  if (hPlaying) { hStop(); hLettersView(); return; }
+  const run = hStop(), L = hList(); hPlaying = true;
+  for (let i = hLi % L.length; i < L.length; i++) {
+    if (run !== hRun || !$('hbody')) return;
+    hLi = i; hLettersView();
+    const [ch, , w] = L[i];
+    bubbleSet(w ? `${ch} … ${ch} से ${w}` : ch, 3000);
+    await speakHi(ch, { rate: 0.7 }); if (run !== hRun) return;
+    if (w) await speakHi(`${ch} से ${w}`, { rate: 0.8 });
+    await wait(500);
+  }
+  if (run !== hRun || !$('hbody')) return;
+  hPlaying = false; hLi = 0; hLettersView();
+}
+function hLetterSay() {
+  const [ch, rom, w, wr] = hList()[hLi % hList().length];
+  // a single sound is hard for the microphone, so the example word counts too
+  hSayIt(w ? `${ch} से ${w}` : ch, w ? `${rom}, ${rom} se ${wr}` : rom, w ? [[w], [ch, true]] : [[ch, true]]);
+}
+// ---- listen: hear a sound and tap it
+function hListen() {
+  hStop();
+  const skip = ['अः', 'ङ', 'ञ', 'ण', 'ष', 'क्ष', 'त्र', 'ज्ञ'];   // too hard to tell apart by ear
+  const pool = hQSet === 'words' ? [...HW2, ...HW3].map(x => x[0]) : (hQSet === 'swar' ? SWAR : VYANJAN).map(x => x[0]).filter(c => !skip.includes(c));
+  hOpts = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
+  hAns = pick(hOpts.filter(o => o !== hAns)); hSolved = false;
+  $('hbody').innerHTML = `
+    <div class="seg">${[['swar', 'स्वर', 'Vowels'], ['vyanjan', 'व्यंजन', 'Letters'], ['words', 'शब्द', 'Words']].map(([k, h, e]) => `<button class="${hQSet === k ? 'on' : ''}" data-hq="${k}"><span class="dv">${h}</span> ${e}</button>`).join('')}</div>
+    <p class="pnote">Listen, then tap what you heard.</p>
+    <div class="prow wrap"><button class="pbtn" data-h="qplay">🔊 Play again</button><button class="pbtn" data-h="qslow">Slowly</button></div>
+    <div class="listen">${hOpts.map((o, k) => `<button class="opt dv" data-hpick="${k}">${esc(o)}</button>`).join('')}</div>
+    <div class="wfoot"><span class="stars">★ ${stars}</span><button class="pbtn" data-h="qnext">Next one</button></div>`;
+  hQPlay(0.7);
+}
+function hQPlay(rate) {
+  if (!voiceOn) { bubbleSet('Tap the speaker button to turn my voice on, then play again.', 4000); return; }
+  bubbleSet('Which one did you hear?', 3000);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  speakHi(hAns, { rate });
+}
+async function hPick(b) {
+  if (hSolved || b.disabled) return;
+  const said = hOpts[+b.dataset.hpick], run = ++hRun;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (said === hAns) {
+    hSolved = true; b.classList.add('right'); stars++; updStars(); spinT = 1;
+    bubbleSet(`${SHABASH()} That was ${said}!`, 3000); speakHi(SHABASH());
+  } else {
+    b.classList.add('wrong'); b.disabled = true;
+    bubbleSet(`That one is ${said}. Listen again!`, 3000);
+    await speakHi(`यह ${said} है`, { rate: 0.75 }); await wait(500);
+    if (run === hRun) speakHi(hAns, { rate: 0.6 });
+  }
+}
+async function hLetterHear() {
+  const run = ++hRun, [ch, rom, w, wr, mean] = hList()[hLi % hList().length];
+  bubbleSet(w ? `${ch} … ${ch} से ${w}` : ch, 4000);
+  await speakHi(ch, { rate: 0.7 }); if (run !== hRun) return;
+  await wait(250);
+  if (w) { await speakHi(`${ch} से ${w}`, { rate: 0.8 }); if (run !== hRun) return; }
+  if (mean) bubbleSet(`${ch} se ${wr} — ${wr} means “${mean}”!`, 3500);
+}
+// ---- write (trace)
+let tr = null;
+function hWrite() {
+  hStop();
+  const L = hList(), [ch, rom] = L[hLi % L.length];
+  $('hbody').innerHTML = `
+    <p class="pnote tracenote">Trace the letter <b class="dv">${ch}</b> (“${rom}”) with your finger:</p>
+    <div class="tracewrap"><canvas id="trace" aria-label="Tracing area for ${rom}"></canvas></div>
+    <div class="prow wrap"><button class="pbtn" data-h="tcheck">Check</button><button class="pbtn" data-h="tshow">Show me</button><button class="pbtn alt" data-h="tclear">Clear</button><button class="pbtn alt" data-h="lhear">Hear it</button></div>
+    <div class="wfoot"><button class="pbtn alt" data-h="lprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="lnext">Next letter</button></div>`;
+  setupTrace(ch);
+  say(`${nmc()}let's write ${rom}! Trace over the letter with your finger.`);
+}
+async function setupTrace(ch) {
+  const c = $('trace'); if (!c) return;
+  const S = Math.min(280, c.parentElement.clientWidth || 280, Math.max(innerHeight < 400 ? 130 : 170, innerHeight * 0.34)), dpr = Math.min(devicePixelRatio || 1, 2);
+  c.style.width = S + 'px'; c.width = c.height = Math.round(S * dpr);
+  const W = c.width, fnt = `700 ${Math.round(W * 0.62)}px "Baloo 2", "Noto Sans Devanagari", sans-serif`;
+  try { await document.fonts.load(fnt, ch); } catch (e) {}
+  const mk = () => { const o = document.createElement('canvas'); o.width = o.height = W; return o; };
+  const mask = mk(), wide = mk(), ink = mk();
+  const drawGlyph = (cv, extra) => { const x = cv.getContext('2d'); x.font = fnt; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = x.strokeStyle = '#000'; x.fillText(ch, W / 2, W * 0.58); if (extra) { x.lineWidth = extra; x.lineJoin = 'round'; x.strokeText(ch, W / 2, W * 0.58); } };
+  drawGlyph(mask); drawGlyph(wide, W * 0.07);
+  tr = { c, W, ch, mask, wide, ink, fnt, drawing: false, last: null };
+  traceRender();
+  const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * W]; };
+  c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); tr.drawing = true; tr.last = pos(e); stroke(tr.last, tr.last); };
+  c.onpointermove = e => { if (!tr.drawing) return; const p = pos(e); stroke(tr.last, p); tr.last = p; };
+  c.onpointerup = c.onpointercancel = () => { tr.drawing = false; };
+  function stroke(a, b) { const x = tr.ink.getContext('2d'); x.strokeStyle = '#000'; x.lineWidth = W * 0.055; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); traceRender(); }
+}
+function traceRender(revealFrac) {
+  if (!tr || !tr.c.isConnected) return;
+  const x = tr.c.getContext('2d'), W = tr.W;
+  x.clearRect(0, 0, W, W);
+  x.strokeStyle = 'rgba(160,120,150,.25)'; x.lineWidth = 2; x.setLineDash([8, 8]);
+  [0.3, 0.58, 0.86].forEach(y => { x.beginPath(); x.moveTo(0, W * y); x.lineTo(W, W * y); x.stroke(); }); x.setLineDash([]);
+  x.globalAlpha = 0.18; x.drawImage(tr.mask, 0, 0); x.globalAlpha = 1;
+  if (revealFrac != null) { x.save(); x.beginPath(); x.rect(0, 0, W, W * revealFrac); x.clip(); x.globalAlpha = 0.55; x.drawImage(tr.mask, 0, 0); x.restore(); x.globalAlpha = 1; }
+  // ink in accent colour
+  const tmpC = document.createElement('canvas'); tmpC.width = tmpC.height = W; const t = tmpC.getContext('2d');
+  t.drawImage(tr.ink, 0, 0); t.globalCompositeOperation = 'source-in'; t.fillStyle = '#e4366e'; t.fillRect(0, 0, W, W);
+  x.drawImage(tmpC, 0, 0);
+}
+function traceCheck() {
+  if (!tr) return;
+  const W = tr.W, g = c => c.getContext('2d').getImageData(0, 0, W, W).data;
+  const m = g(tr.mask), wd = g(tr.wide), ik = g(tr.ink);
+  let mc = 0, cov = 0, ic = 0, out = 0;
+  for (let i = 3; i < m.length; i += 4 * 3) {
+    const inM = m[i] > 128, inW = wd[i] > 128, inI = ik[i] > 128;
+    if (inM) { mc++; if (inI) cov++; }
+    if (inI) { ic++; if (!inW) out++; }
+  }
+  const coverage = mc ? cov / mc : 0, outside = ic ? out / ic : 1;
+  if (coverage > 0.5 && outside < 0.3) {
+    stars++; updStars(); spinT = 1; speakHi(SHABASH());
+    say(pick([`Wonderful writing${nm()}! You wrote ${hList()[hLi % hList().length][1]}!`, `Perfect${nm()}! That letter looks beautiful!`]));
+  } else if (ic === 0) say('Use your finger to trace over the grey letter!');
+  else if (outside >= 0.3) say(`Nice try${nm()}! Try to stay on the grey letter lines.`);
+  else say(`Keep going${nm()}! Trace the whole letter, every part of it.`);
+}
+async function traceShow() {
+  const run = ++hRun;
+  for (let k = 0; k <= 30; k++) { if (run !== hRun) return; traceRender(k / 30); await wait(45); }
+  await wait(600); if (run === hRun) traceRender();
+}
+// ---- words
+function hWords() {
+  hStop();
+  const [w, syl, rom, mean, pic] = hWord(), parts = syl.split('-');
+  hFilled = 0;
+  const pool = [...parts]; if (parts.length < 4) pool.push(pick(['क', 'म', 'र', 'ल', 'प', 'न', 'स'].filter(x => !parts.includes(x)))); pool.sort(() => Math.random() - 0.5);
+  $('hbody').innerHTML = `
+    <div class="seg">${Object.entries(HSETS).map(([k, [label]]) => `<button class="dv ${hWSet === k ? 'on' : ''}" data-hwset="${k}">${label}</button>`).join('')}</div>
+    <div class="wtop"><div class="pic" aria-hidden="true">${pic}</div><div class="wwrap"><div class="word dv" id="hword">${esc(w)}</div><div class="pnote">${rom} — “${mean}”</div>
+      <div class="syl dv" id="hsyl">${parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div></div>
+    <div class="prow wrap"><button class="pbtn" data-h="whear">Hear it</button><button class="pbtn" data-h="wsound">Sound it out</button><button class="pbtn" data-h="wsay">Say it with me</button></div>
+    <p class="pnote">Build the word! Tap the parts in order:</p>
+    <div class="slots dv" id="hslots" style="--sw:56px">${parts.map(() => '<span></span>').join('')}</div>
+    <div class="tiles">${pool.map(p => `<button class="tile dv htile" data-ht="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    <div class="wfoot"><button class="pbtn alt" data-h="wprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="wnext">Next word</button></div>`;
+  hWordHear();
+}
+async function hWordHear() {
+  const run = ++hRun, [w, , rom, mean] = hWord();
+  bubbleSet(`${w} (${rom}) means “${mean}”`, 4000);
+  await speakHi(w, { rate: 0.7 }); if (run !== hRun) return;
+  await wait(300); await speakHi(w, { rate: 0.55 });
+}
+async function hWordSound() {
+  const run = ++hRun, [w, syl] = hWord(), parts = syl.split('-');
+  for (let i = 0; i < parts.length; i++) {
+    if (run !== hRun || !$('hsyl')) return;
+    hl($('hsyl'), i); bubbleSet(parts.slice(0, i + 1).join(' - ') + '…', 3000);
+    await speakHi(parts[i], { rate: 0.6 }); await wait(250);
+  }
+  if (run !== hRun || !$('hsyl')) return;
+  hl($('hsyl'), parts.map((_, i) => i)); bubbleSet(`${parts.join(' + ')} = ${w}!`, 3000);
+  await speakHi(w, { rate: 0.75 }); hl($('hsyl'), -1);
+}
+function hWordSay() { const [w, , rom] = hWord(); hSayIt(w, rom, [[w]]); }
+async function hTileTap(b) {
+  const parts = hWord()[1].split('-'), built = hWord()[2];
+  if (b.dataset.ht === parts[hFilled]) {
+    b.disabled = true; b.classList.add('used');
+    const sl = $('hslots').children[hFilled]; sl.textContent = b.dataset.ht; sl.classList.add('ok'); hFilled++;
+    if (hFilled === parts.length) { stars++; updStars(); spinT = 1; $('hslots').classList.add('win'); await speakHi(SHABASH()); say(`You built ${built}${nm()}! Amazing!`); }
+    else speakHi(b.dataset.ht, { rate: 0.7 });
+  } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); bubbleSet('Oops! Try another part!', 2000); }
+}
+// ---- read
+function hRead() {
+  hStop();
+  const r = HREADS[hRi % HREADS.length], words = r.text.split(' ');
+  $('hbody').innerHTML = `
+    <div class="rhead"><b class="dv">${esc(r.title)}</b><span class="lvl">${esc(r.en)}</span></div>
+    <p class="passage dv" id="hpass">${words.map((w, k) => `<button class="rw" data-hrw="${k}">${esc(w)}</button>`).join(' ')}</p>
+    <p class="pnote hmean" ${hMean ? '' : 'hidden'}>${esc(r.mean)}</p>
+    <div class="prow wrap"><button class="pbtn" data-h="rread">Read to me</button><button class="pbtn" data-h="rslow">Read slowly</button><button class="pbtn" data-h="rmine">My turn</button><button class="pbtn alt" data-h="rmean">${hMean ? 'Hide' : 'Show'} English</button></div>
+    <div class="quiz" id="hquiz" hidden><p class="qq dv">${esc(r.q[0])}</p><p class="pnote">${esc(r.q[1])}</p><div class="prow wrap">${r.q[2].map((o, k) => `<button class="pbtn dv" data-hopt="${k}">${esc(o)}</button>`).join('')}</div></div>
+    <div class="wfoot"><button class="pbtn alt" data-h="rprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="rnext">Next story</button></div>`;
+  say(`${nmc()}let's read a Hindi story! Tap any word to hear it.`);
+}
+const hws = () => [...document.querySelectorAll('#hpass .rw')];
+const hmark = (k, cls) => hws().forEach((e, j) => e.classList.toggle(cls, Array.isArray(k) ? k.includes(j) : j === k));
+const hclean = w => w.replace(/[।,.!?]/g, '');
+function hQuiz() { const q = $('hquiz'); if (!q) return; q.hidden = false; q.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const r = HREADS[hRi % HREADS.length]; speakHi(r.q[0]); bubbleSet(`${r.q[0]} (${r.q[1]})`, 5000); }
+async function hReadAloud(slow) {
+  const run = ++hRun, ws = hws(), r = HREADS[hRi % HREADS.length];
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (slow) {
+    for (let k = 0; k < ws.length; k++) { if (run !== hRun || !$('hpass')) return; hmark(k, 'hi'); await speakHi(hclean(ws[k].textContent), { rate: 0.65 }); await wait(150); }
+  } else {
+    const sents = r.text.split('।').map(s => s.trim()).filter(Boolean); let base = 0;
+    for (const s of sents) {
+      if (run !== hRun || !$('hpass')) return;
+      const n = s.split(' ').length, start = base; base += n; let k = 0;
+      bubbleSet(s + '।', 5000);
+      const tmr = setInterval(() => { if (k < n && run === hRun) { hmark(start + k, 'hi'); k++; } }, 420);
+      await speakHi(s, { rate: 0.75 }); clearInterval(tmr); await wait(250);
+    }
+  }
+  if (run !== hRun) return;
+  hmark(-1, 'hi'); hQuiz();
+}
+async function hReadMine() {
+  const run = ++hRun, ws = hws(), target = ws.map(e => hclean(e.textContent));
+  hmark(-1, 'ok'); hmark(-1, 'miss');
+  if (micState.usable) {
+    await say(`Your turn${nm()}! Hold the microphone and read the Hindi story out loud.`); if (run !== hRun) return;
+    micState.lang = 'hi-IN'; let got = [];
+    const match = heard => { const hw = heard.split(/\s+/).map(hclean).filter(Boolean); got = []; let p = 0;
+      hw.forEach(h => { for (let s = p; s < Math.min(p + 3, target.length); s++) if (target[s] === h) { got.push(s); p = s + 1; break; } }); hmark(got, 'ok'); };
+    micState.onInterim = match;
+    micState.onFinal = heard => { micState.lang = null; micState.onInterim = null; match(heard);
+      const miss = target.map((_, k) => k).filter(k => !got.includes(k)); hmark(miss, 'miss');
+      if (miss.length <= Math.ceil(target.length * 0.2)) { stars++; updStars(); spinT = 1; speakHi(SHABASH()); say(`Super Hindi reading${nm()}!`).then(hQuiz); }
+      else say(`Good try${nm()}! Tap the orange words to hear them, then try again.`); };
+    flashMic();
+  } else {
+    await say(`Your turn${nm()}! Read each word when it lights up.`);
+    for (let k = 0; k < ws.length; k++) { if (run !== hRun || !$('hpass')) return; hmark(k, 'hi'); hmark([...Array(k).keys()], 'ok'); await wait(900 + ws[k].textContent.length * 80); }
+    if (run !== hRun) return;
+    hmark(-1, 'hi'); hmark([...ws.keys()], 'ok'); stars++; updStars(); spinT = 1; await speakHi(SHABASH()); hQuiz();
+  }
+}
+function hindiClick(b) {
+  const d = b.dataset;
+  if (d.htab) { hindiOpen(d.htab); return true; }
+  if (d.hset) { hSet = d.hset; hLi = 0; hLetters(); return true; }
+  if (d.hwset) { hWSet = d.hwset; hWi = 0; hWords(); return true; }
+  if (d.hq) { hQSet = d.hq; hListen(); return true; }
+  if (d.hpick !== undefined) { hPick(b); return true; }
+  if (d.hli !== undefined) { hLi = +d.hli; hLetters(); return true; }
+  if (d.ht !== undefined) { hTileTap(b); return true; }
+  if (d.hrw !== undefined) { hRun++; hmark(+d.hrw, 'hi'); if ('speechSynthesis' in window) speechSynthesis.cancel(); speakHi(hclean(b.textContent), { rate: 0.7 }); return true; }
+  if (d.hopt !== undefined) {
+    const r = HREADS[hRi % HREADS.length];
+    if (+d.hopt === r.q[3]) { b.classList.add('right'); stars++; updStars(); spinT = 1; speakHi('सही जवाब! ' + SHABASH()); bubbleSet(`Correct${nm()}! सही जवाब!`, 3000); }
+    else { b.classList.add('wrong'); bubbleSet('Not quite! Read the story again and try another answer.', 3000); }
+    return true;
+  }
+  const a = d.h; if (!a) return false;
+  const L = hList().length;
+  ({
+    lhear: hLetterHear, lsay: hLetterSay, lall: hPlayAll, lwrite: () => hindiOpen('write'),
+    qplay: () => hQPlay(0.7), qslow: () => hQPlay(0.45), qnext: hListen,
+    lnext: () => { hLi = (hLi + 1) % L; hTab === 'write' ? hWrite() : hLetters(); }, lprev: () => { hLi = (hLi - 1 + L) % L; hTab === 'write' ? hWrite() : hLetters(); },
+    tcheck: traceCheck, tshow: traceShow, tclear: () => { if (tr) { tr.ink.getContext('2d').clearRect(0, 0, tr.W, tr.W); traceRender(); } },
+    whear: hWordHear, wsound: hWordSound, wsay: hWordSay,
+    wnext: () => { hWi = (hWi + 1) % hWList().length; hWords(); }, wprev: () => { hWi = (hWi - 1 + hWList().length) % hWList().length; hWords(); },
+    rread: () => hReadAloud(false), rslow: () => hReadAloud(true), rmine: hReadMine,
+    rmean: () => { hMean = !hMean; hRead(); },
+    rnext: () => { hRi = (hRi + 1) % HREADS.length; hRead(); }, rprev: () => { hRi = (hRi - 1 + HREADS.length) % HREADS.length; hRead(); }
+  })[a]?.();
+  return true;
+}
+
 // ================= MICROPHONE PERMISSION =================
 const micPerm = { state: 'unknown' };
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -1043,7 +1481,7 @@ function flashMic() { const m = $('mic'); m.classList.remove('nudge'); void m.of
       if (micState.blocked) { blockedMsg(); return; }
       if ('speechSynthesis' in window) speechSynthesis.cancel();
       const r = new SRc(); micState.rec = r;
-      r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+      r.lang = micState.lang || 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
       micState.final = ''; micState.interim = '';
       r.onresult = e => {
         let fin = '', int = '';
@@ -1086,7 +1524,7 @@ function flashMic() { const m = $('mic'); m.classList.remove('nudge'); void m.of
 }
 
 // ---------- UI
-const chipQs = ["Tell me a story", "Let's learn words", "Reading practice", "Sing a song!", "Are you hungry?", "What's your name?", "Can you dance?", "Tell me a joke", "How do you fly?", "Were you a caterpillar?", "Why are you red and pink?", "Where do you live?", "How do you taste?", "Are you sleepy?"];
+const chipQs = ["Tell me a story", "Let's learn words", "Reading practice", "Learn Hindi", "Sing a song!", "Are you hungry?", "What's your name?", "Can you dance?", "Tell me a joke", "How do you fly?", "Were you a caterpillar?", "Why are you red and pink?", "Where do you live?", "How do you taste?", "Are you sleepy?"];
 $('chips').innerHTML = chipQs.map((q, i) => `<button class="chip" type="button" data-i="${i}">${q}</button>`).join('');
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) ask(chipQs[+b.dataset.i]); });
 function ask(q) {
@@ -1128,14 +1566,17 @@ let spinT = 0;
 
 // ---------- resize
 const dock = $('dock');
+function setDockVar() { document.documentElement.style.setProperty('--dock', dock.offsetHeight + 'px'); }
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.fov = camera.aspect < 0.8 ? 58 : 42;
   camera.updateProjectionMatrix();
-  document.documentElement.style.setProperty('--dock', dock.offsetHeight + 'px');
+  setDockVar();
 }
 addEventListener('resize', resize); resize();
+// the question bar changes height when chips are hidden
+if ('ResizeObserver' in window) new ResizeObserver(setDockVar).observe(dock);
 
 // ---------- loop
 const clock = new THREE.Clock(); let t = 0;
@@ -1161,7 +1602,7 @@ function frame() {
     if (mode === 'hover') {
       homeBoost = Math.max(0, homeBoost - dt);
       const tgt = tmp.copy(home).add(new THREE.Vector3(Math.sin(t * 0.6) * 0.22, Math.sin(t * 1.3) * 0.07, Math.sin(t * 0.45) * 0.12));
-      if (panelOpen && innerWidth <= 600) tgt.y += 0.32;
+      if (panelOpen && innerWidth <= 600 && innerHeight > innerWidth) tgt.y += 0.32;
       if (homeBoost > 0) tgt.add(new THREE.Vector3(0.2, 0.05, 0.9));
       bf.position.lerp(tgt, 1 - Math.exp(-1.8 * dt));
       qTarget.copy(lookQuat(camDir, 0.95));
@@ -1221,9 +1662,10 @@ function frame() {
       const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
       let x = (proj.x * 0.5 + 0.5) * innerWidth, y = (-proj.y * 0.5 + 0.5) * innerHeight;
       let maxX = innerWidth - bw / 2 - 10, maxY = innerHeight - dock.offsetHeight - 30;
-      if (panelOpen) { const pr = panel.getBoundingClientRect(); if (innerWidth > 600) maxX = Math.max(bw / 2 + 10, pr.left - bw / 2 - 10); else maxY = Math.min(maxY, pr.top - 22); }
+      if (panelOpen) { const pr = panel.getBoundingClientRect(); if (pr.left > innerWidth * 0.3) maxX = Math.max(bw / 2 + 10, pr.left - bw / 2 - 10); else maxY = Math.min(maxY, pr.top - 22); }
       const cx = Math.min(Math.max(x, bw / 2 + 10), maxX);
-      const cy = Math.max(Math.min(Math.max(y, bh + 90), maxY), bh + 70);
+      const pad = innerHeight < 700 && panelOpen && innerWidth <= 600 && innerHeight > innerWidth ? 10 : 70;   // badge hidden there
+      const cy = Math.max(Math.min(Math.max(y, bh + pad + 20), maxY), bh + pad);
       bubble.style.left = cx + 'px'; bubble.style.top = cy + 'px';
       bubble.style.setProperty('--tail', Math.min(Math.max(50 + (x - cx) / bw * 100, 12), 88) + '%');
       if (!talking && !busy && !activity && now > talkUntil + 5000) bubble.classList.remove('on');
