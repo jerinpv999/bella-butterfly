@@ -1,5 +1,16 @@
 # bella-butterfly
 
+## Lessons (UKG)
+
+Tap **Let's learn!**, or ask for a subject.
+
+| Lesson | Activities |
+|---|---|
+| English, Malayalam, Hindi | Letters, listening game, letter writing, word building, short stories |
+| Maths | Numbers 1–100, counting, number writing, adding and taking away, listening, bigger and smaller, missing numbers, shapes |
+
+Bella speaks with the voices installed on the device. For correct Malayalam or Hindi pronunciation, add that language in the device's text-to-speech settings and check it on the device children will use.
+
 ## Deploy
 
 Every push to `main` publishes the app to GitHub Pages through [the deploy workflow](.github/workflows/deploy.yml).

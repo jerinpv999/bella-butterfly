@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bella">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@500;700&family=Baloo+Chettan+2:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, playful, gentle — a friend for small children
    IDEA: a sunny garden picture book where the butterfly talks to you
@@ -108,7 +108,9 @@ form{display:flex;gap:8px}
 .pbtn.right{background:#58b947;color:#fff;border-color:#58b947}.pbtn.wrong{opacity:.45}
 @media(max-width:600px){.passage{font-size:20px;line-height:1.6}}
 .dv{font-family:"Baloo 2","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif}
-.htabs{margin-bottom:10px}.htabs button{padding:6px 4px;font-size:13px}.htabs .dv{display:block;font-size:17px;line-height:1.1}
+.ml{font-family:"Baloo Chettan 2","Noto Sans Malayalam","Nirmala UI",sans-serif}
+.en,.num{font-family:Andika,"Baloo 2",sans-serif}
+.htabs{margin-bottom:10px}.htabs button{padding:6px 4px;font-size:13px}.htabs .nt{display:block;font-size:17px;line-height:22px;height:22px;white-space:nowrap}.htabs .nt.ml{font-size:13px}
 #hbody .seg{margin-bottom:8px}
 .hcard{display:flex;gap:14px;align-items:center;margin:4px 0}
 .hbig{width:104px;height:104px;flex:none;border-radius:24px;background:var(--chip);display:grid;place-items:center;font-size:68px;font-weight:700;line-height:1;color:var(--acc2);padding-top:10px}
@@ -119,7 +121,7 @@ form{display:flex;gap:8px}
 .tracewrap{display:flex;justify-content:center;margin:6px 0}
 #trace{background:#fffaf2;border-radius:20px;border:2px solid var(--line);touch-action:none;max-width:100%}
 .htile{width:auto;min-width:56px;padding:4px 10px 0;font-size:26px}
-#hslots span{font-size:26px;padding-top:6px}
+#hslots span{width:auto;min-width:56px;font-size:26px;padding:6px 6px 0}
 .hn{font-size:13px;margin-top:10px}
 .mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mic.live{animation:pulse 1.1s infinite}.mic.nudge{animation:hop .6s 2}
@@ -138,14 +140,47 @@ form{display:flex;gap:8px}
 .opt.right{background:#58b947;border-color:#58b947;color:#fff}.opt.wrong{opacity:.4}
 .opt:focus-visible,.hl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .panel{overscroll-behavior:contain}
+/* Maths Garden and the lesson menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu .pbtn{min-height:84px;text-align:center;display:grid;place-items:center;gap:0;padding:6px}
+.menu span{display:block;font-size:28px;line-height:1.3;color:var(--acc2)}
+.hbig.num{font-size:52px;padding-top:0}
+.hl.num{font-size:18px;padding:0}
+.things{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.things.mini{gap:4px;font-size:24px}
+.thing{position:relative;width:44px;height:44px;border-radius:14px;border:2px solid var(--line);background:var(--chip);font-size:24px;line-height:1;display:grid;place-items:center;padding:0}
+.thing.counted{border-color:#58b947}
+.thing b{position:absolute;right:-4px;top:-6px;min-width:20px;border-radius:10px;background:#58b947;color:#fff;font-size:13px;line-height:20px}
+.thing:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rods{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:flex-end;margin:8px 0}
+.rod{width:14px;height:70px;border-radius:4px;background:repeating-linear-gradient(var(--acc) 0 6px,transparent 6px 7px)}
+.units{display:flex;flex-direction:column-reverse;gap:1px;margin-left:6px}.units i{width:14px;height:6px;border-radius:2px;background:#e4366e}
+.sum{display:flex;align-items:center;justify-content:center;gap:8px}
+.group{display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;padding:6px 8px;border-radius:16px;background:var(--chip);font-size:26px;line-height:1.3}
+.group span{position:relative;border-radius:10px;padding:0 1px}.group span.on{background:#ffd84a}
+.group .away{opacity:.35}.group .away::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:#c0143c;font-weight:700}
+.op{font-size:30px}
+.eq{text-align:center;font-size:32px;font-weight:700;margin:4px 0}
+.listen.three{grid-template-columns:repeat(3,1fr)}
+.opt small{display:block;font-size:12px;line-height:1.2;letter-spacing:2px;word-break:break-all;color:var(--acc2);padding:0 4px 4px}
+.opt.right small{color:#fff}
+.opt svg{display:block;width:56px;height:56px;margin:4px auto;fill:var(--acc)}.opt.right svg{fill:#fff}
+@media(max-height:700px){.thing{width:38px;height:38px;font-size:20px}.things{margin:4px 0;gap:5px}.group{font-size:20px}.eq{font-size:24px;margin:2px 0}.rod{height:44px;background:repeating-linear-gradient(var(--acc) 0 3.4px,transparent 3.4px 4.4px)}.units i{height:3px}.opt svg{width:42px;height:42px;margin:2px auto}.opt small{font-size:9px}}
+.hl.ml{font-size:17px;padding:2px 0 0}
+.menu .pbtn{min-width:0;font-size:15px}
+@media(max-height:800px){.wsets{display:none}}
+@media(max-height:700px){.listen.pin{position:sticky;bottom:-12px;z-index:1;background:var(--card);margin:0;padding:6px 0}}
 /* short screens: make room for the writing box and its buttons */
 @media(max-height:600px){.tracenote{display:none}.tracewrap{margin:4px 0}}
 @media(max-height:400px){.ph{margin-bottom:2px}.x{width:36px;height:36px}.htabs{margin-bottom:4px}}
+/* all four listening answers should be visible without scrolling */
+@media(max-height:700px){.lnote{display:none}.listen{gap:8px;margin:8px 0}.opt{min-height:52px;font-size:26px}#hbody .listen+.wfoot{margin-top:4px}}
+@media(orientation:landscape) and (max-height:500px){.listen{grid-template-columns:repeat(4,1fr);gap:6px}.listen.three{grid-template-columns:repeat(3,1fr)}.listen.two{grid-template-columns:1fr 1fr}.opt{font-size:22px;padding:4px 0 0}.opt svg{width:40px;height:40px}.menu{grid-template-columns:1fr 1fr 1fr}.menu .pbtn{min-height:64px}.menu span{font-size:22px}.menu .pbtn{font-size:13px;padding:4px 2px}}
 /* phones held upright: an open activity gets the room the question chips used */
 @media(max-width:600px) and (orientation:portrait){
   body:has(#panel:not([hidden])) :is(#you,.chips){display:none}
   .panel{max-height:calc(100% - var(--dock,90px) - 172px)}
-  .htabs button{font-size:11px;padding:5px 1px}.htabs .dv{font-size:15px}
+  .htabs button{font-size:11px;padding:5px 1px}.htabs .nt{font-size:15px}.htabs .nt.ml{font-size:12px}
   .hbig{width:84px;height:84px;font-size:52px}.hrom{font-size:17px}.hex{font-size:20px}
 }
 @media(max-width:600px) and (orientation:portrait) and (max-height:700px){
@@ -166,12 +201,15 @@ form{display:flex;gap:8px}
   .panel{top:8px;bottom:8px;left:auto;right:8px;width:calc(50% - 12px);max-height:none;padding:10px 12px 12px}
   body:has(#panel:not([hidden])) .dock{left:8px;transform:none;width:calc(50% - 12px)}
   body:has(#panel:not([hidden])) .top{right:calc(50% + 4px)}
-  .htabs button{font-size:11px;padding:4px 1px}.htabs .dv{font-size:15px}
+  .htabs button{font-size:10px;padding:2px 0}.htabs .nt{font-size:13px;height:18px;line-height:18px}.htabs .nt.ml{font-size:10px}
+  #hbody .seg{margin-bottom:4px}.thing{width:30px;height:30px;font-size:17px;border-radius:9px}.things{gap:4px;margin:2px 0}.group{font-size:16px;padding:2px 6px}.eq{font-size:18px;margin:0}
+  .listen.pin{padding:3px 0}.listen.pin .opt{min-height:40px;font-size:20px;padding:0}.opt small{display:none}
   .card{padding:10px 20px;border-radius:24px;max-width:min(560px,94vw);margin:6px 0}
   .card h2{font-size:22px;margin-bottom:2px}.card p{margin-bottom:6px;font-size:14px}.card .ms{font-size:12px;margin:2px 0 0}
   .nl{font-size:15px;margin-bottom:2px}#kname{font-size:17px;min-height:44px;padding:6px 12px;margin-bottom:6px}
   .micperm{margin-bottom:6px}.go{min-height:44px;font-size:18px;padding:8px 24px}.install{margin-top:6px}
 }
+@media(max-width:360px){.htabs .nt.ml{font-size:10px}}
 </style>
 </head>
 <body>
@@ -466,7 +504,7 @@ const nm = () => kidName ? ', ' + kidName : '';
 const nmc = () => kidName ? kidName + ', ' : '';       // "Aarav, ..." at the start of a line
 const friendWord = () => kidName || 'friend';
 const NOT_NAMES = new Set('hungry happy sad fine good great ok okay tired sleepy ready back here bored scared angry sick hot cold done not so very a an the yes no hi hello hey bye thanks thank lulu butterfly five six seven eight four three two one big small little boy girl'.split(' '));
-function cleanName(w) { w = (w || '').replace(/[^a-zA-Z\u0900-\u097F' -]/g, '').trim().split(/\s+/)[0] || ''; if (!w || w.length < 2 || NOT_NAMES.has(w.toLowerCase())) return ''; return (w[0].toUpperCase() + w.slice(1).toLowerCase()).slice(0, 20); }
+function cleanName(w) { w = (w || '').replace(/[^a-zA-Z\u0900-\u097F\u0D00-\u0D7F' -]/g, '').trim().split(/\s+/)[0] || ''; if (!w || w.length < 2 || NOT_NAMES.has(w.toLowerCase())) return ''; return (w[0].toUpperCase() + w.slice(1).toLowerCase()).slice(0, 20); }
 function setName(n) { kidName = n; store.set('bella.name', n); showFriend(); }
 function showFriend() { const f = $('friend'); if (f) f.textContent = kidName ? '& ' + kidName : ''; }
 showFriend();
@@ -475,9 +513,13 @@ const intents = [
   [/how (?:do|to|can) (?:you |i )?(?:say|pronounce) (?:the word )?([a-z]+)|\bpronounce (?:the word )?([a-z]{2,})/, m => 'SPELL:' + (m[1] || m[2])],
   [/stor(y|ies)|\btale\b|once upon/, () => 'STORY'],
   [/\bsing\b|song|music|singing/, () => 'SONG'],
-  [/hindi|हिंदी|हिन्दी|devanagari|varnamala|वर्णमाला|swar|vyanjan|uchcharan|उच्चारण/, () => 'HINDI'],
+  [/malayalam|മലയാളം|അക്ഷരമാല/, () => 'LANG:ml'],
+  [/hindi|हिंदी|हिन्दी|devanagari|varnamala|वर्णमाला|swar|vyanjan|uchcharan|उच्चारण/, () => 'LANG:hi'],
+  [/\benglish\b|\babc\b|alphabet|phonics|\bletters\b/, () => 'LANG:en'],
+  [/\bmaths?\b|mathematics|\bnumbers\b|counting|count to|learn (?:to )?count|addition|\badd\b|\bplus\b|subtract|take ?away|\bminus\b|\bshapes?\b|കണക്ക്|गणित/, () => 'MATHS'],
+  [/let'?s learn\W*$|\blessons?\b|what can (?:we|i) learn/, () => 'LEARN'],
   [/\bread|reading|book|practi[cs]e reading/, () => 'READ'],
-  [/spell|word|learn|pronoun|\bread|\babc\b|alphabet|letter|phonics/, () => 'WORDS'],
+  [/spell|word|learn|pronoun|\bread|letter/, () => 'WORDS'],
   [/\bmy name is (\w+)|\bcall me (\w+)|^(?:i am|i'm|im) (\w+)\W*$/, m => { const n = cleanName(m[1] || m[2] || m[3]); if (!n) return null; const old = kidName; setName(n); awaitingName = false; spinT = 1; return old && old !== n ? `Okay! From now on I'll call you ${n}. Hello, ${n}!` : `Hello ${n}! What a lovely name. I'll remember it forever, ${n}!`; }],
   [/what('?s| is) my name|do you (know|remember) my name|who am i/, () => kidName ? `Of course I remember! You're ${kidName}, my best garden friend!` : "Hmm, you haven't told me yet! What's your name?"],
   [/forget my name/, () => { kidName = ''; store.set('bella.name', ''); showFriend(); awaitingName = true; return "Okay, I forgot it! What should I call you?"; }],
@@ -531,7 +573,13 @@ async function answer(text) {
       if (r === 'SONG') { songPicker(); return say("I love singing! Pick a song and let's sing together!"); }
       if (r === 'WORDS') { wordsOpen(); return; }
       if (r === 'READ') { readOpen(); return; }
-      if (r === 'HINDI') { hindiOpen(/listen|suno|pronounc|uchcharan|उच्चारण/.test(t) ? 'listen' : /writ|trace|likh/.test(t) ? 'write' : /read|padh/.test(t) ? 'read' : /word|shabd/.test(t) ? 'words' : 'letters'); return; }
+      if (r.startsWith && r.startsWith('LANG:')) { gardenOpen(r.slice(5), /listen|suno|pronounc|pronunc|uchcharan|उच्चारण/.test(t) ? 'listen' : /writ|trace|likh/.test(t) ? 'write' : /read|padh/.test(t) ? 'read' : /word|shabd/.test(t) ? 'words' : 'letters'); return; }
+      if (r === 'MATHS') {
+        if (/shape/.test(t)) gKind = 'shapes';
+        if (/subtract|minus|take ?away/.test(t)) sumOp = 'sub'; else if (/add|plus/.test(t)) sumOp = 'add';
+        mathOpen(/shape/.test(t) ? 'games' : /add|plus|subtract|minus|take ?away/.test(t) ? 'sums' : /writ|trace/.test(t) ? 'write' : /count/.test(t) ? 'count' : 'numbers'); return;
+      }
+      if (r === 'LEARN') { learnOpen(); return; }
       if (r.startsWith && r.startsWith('SPELL:')) { wordsOpen(r.slice(6)); return; }
       if (r === 'EAT') return eat();
       if (r === 'DANCE') return dance();
@@ -631,10 +679,10 @@ function bubbleSet(text, ms = 2500) {
 const panel = $('panel'), pbody = $('pbody');
 let panelOpen = false, activity = null, actRun = 0;
 function openPanel(title, html) {
-  micState.lang = null; micState.onFinal = null; micState.onInterim = null;
+  hRun++; hPlaying = false; micState.lang = null; micState.onFinal = null; micState.onInterim = null;
   $('ptitle').textContent = title; pbody.innerHTML = html; panel.hidden = false; panelOpen = true;
 }
-function closePanel() { stopActivity(); wordRun++; readRun++; hRun++; micState.lang = null; micState.onInterim = null; panel.hidden = true; panelOpen = false; pbody.innerHTML = ''; }
+function closePanel() { stopActivity(); wordRun++; readRun++; hStop(); panel.hidden = true; panelOpen = false; pbody.innerHTML = ''; }
 $('pclose').addEventListener('click', closePanel);
 function stopActivity() {
   if (!activity) return;
@@ -937,8 +985,8 @@ async function tileTap(btn) {
 }
 pbody.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (hindiClick(b)) return;
   lastTalk = performance.now();
+  if (gardenClick(b) || mathClick(b) || menuClick(b)) return;
   if (b.dataset.story) return tellStory(b.dataset.story === 'r' ? pick(STORIES) : STORIES[+b.dataset.story]);
   if (b.dataset.song) return singSong(b.dataset.song === 'r' ? pick(SONGS) : SONGS[+b.dataset.song]);
   if (b.dataset.t) return tileTap(b);
@@ -1063,20 +1111,9 @@ function readClick(b) {
   return true;
 }
 
-// ================= HINDI GARDEN: letters, writing, words, reading =================
-let hiVoice = null;
-function pickHi() { if (!('speechSynthesis' in window)) return; hiVoice = speechSynthesis.getVoices().find(v => /^hi(-|_|$)/i.test(v.lang)) || null; }
-pickHi(); if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', pickHi);
-function speakHi(text, { rate = 0.8, pitch = 1.35 } = {}) {
-  return new Promise(res => {
-    if (!voiceOn || !('speechSynthesis' in window)) return setTimeout(res, 500 + text.length * 90);
-    try {
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'hi-IN'; if (hiVoice) u.voice = hiVoice; u.rate = rate; u.pitch = pitch;
-      let done = false; const fin = () => { if (!done) { done = true; res(); } };
-      u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); setTimeout(fin, 3000 + text.length * 160);
-    } catch (e) { res(); }
-  });
-}
+// ================= LANGUAGE GARDENS: letters, listening, writing, words, reading =================
+// One set of screens serves Hindi, Malayalam and English; LANGS holds what differs.
+// ---- Hindi
 const SWAR = [['अ', 'a', 'अनानास', 'anaanaas', 'pineapple', '🍍'], ['आ', 'aa', 'आम', 'aam', 'mango', '🥭'], ['इ', 'i', 'इंजन', 'injan', 'engine', '🚂'], ['ई', 'ee', 'ईंट', 'eent', 'brick', '🧱'],
   ['उ', 'u', 'उल्लू', 'ullu', 'owl', '🦉'], ['ऊ', 'oo', 'ऊन', 'oon', 'wool', '🧶'], ['ए', 'e', 'एक', 'ek', 'one', '1️⃣'], ['ऐ', 'ai', 'ऐनक', 'ainak', 'glasses', '👓'],
   ['ओ', 'o', 'ओस', 'os', 'dew', '💧'], ['औ', 'au', 'औरत', 'aurat', 'woman', '👩'], ['अं', 'an', 'अंगूर', 'angoor', 'grapes', '🍇'], ['अः', 'ah', '', '', '', '']];
@@ -1131,142 +1168,316 @@ const HREADS = [
     mean: 'There are clouds in the sky. Pitter-patter, it rained. The peacock started dancing. The children became happy.', q: ['कौन नाचने लगा?', 'Who started dancing?', ['बिल्ली', 'मोर', 'हाथी'], 1] },
   { title: 'मीठा आम', en: 'Sweet Mango', text: 'गर्मी में आम आते हैं। आम पीला होता है। आम मीठा होता है। मुझे आम बहुत पसंद है।',
     mean: 'Mangoes come in summer. The mango is yellow. The mango is sweet. I like mangoes very much.', q: ['आम कैसा होता है?', 'How does a mango taste?', ['मीठा', 'खट्टा', 'कड़वा'], 0] }];
-const SHABASH = () => pick([`शाबाश${kidName ? ' ' + kidName : ''}!`, 'बहुत अच्छे!', 'वाह! बहुत बढ़िया!']);
-let hTab = 'letters', hSet = 'swar', hLi = 0, hWi = 0, hRi = 0, hRun = 0, hFilled = 0, hMean = false;
-let hWSet = 'two', hPlaying = false, hQSet = 'swar', hAns = '', hOpts = [], hSolved = false;
-const hWList = () => HSETS[hWSet][1];
-const hWord = () => hWList()[hWi % hWList().length];
+// ---- Malayalam: [letter, sound, word, word sound, meaning, picture]
+const ML_SWAR = [['അ', 'a', 'അമ്മ', 'amma', 'mother', '👩'], ['ആ', 'aa', 'ആന', 'aana', 'elephant', '🐘'], ['ഇ', 'i', 'ഇല', 'ila', 'leaf', '🍃'], ['ഈ', 'ee', 'ഈച്ച', 'eecha', 'housefly', '🪰'],
+  ['ഉ', 'u', 'ഉറുമ്പ്', 'urumbu', 'ant', '🐜'], ['ഊ', 'oo', 'ഊണ്', 'oonu', 'meal', '🍛'], ['ഋ', 'ri', 'ഋഷി', 'rishi', 'sage', '🧘'], ['എ', 'e', 'എലി', 'eli', 'rat', '🐀'],
+  ['ഏ', 'ay', 'ഏണി', 'ayni', 'ladder', '🪜'], ['ഐ', 'ai', 'ഐസ്', 'ice', 'ice', '🧊'], ['ഒ', 'o', 'ഒട്ടകം', 'ottakam', 'camel', '🐫'], ['ഓ', 'oh', 'ഓന്ത്', 'ohnthu', 'garden lizard', '🦎'],
+  ['ഔ', 'au', 'ഔഷധം', 'aushadham', 'medicine', '💊'], ['അം', 'am', 'അംഗൻവാടി', 'anganvaadi', 'play school', '🏫'], ['അഃ', 'aha', '', '', '', '']];
+const ML_VYANJAN = [['ക', 'ka', 'കപ്പൽ', 'kappal', 'ship', '🚢'], ['ഖ', 'kha', 'ഖനി', 'khani', 'mine', '⛏️'], ['ഗ', 'ga', 'ഗരുഡൻ', 'garudan', 'eagle', '🦅'], ['ഘ', 'gha', 'ഘടികാരം', 'ghadikaaram', 'clock', '🕰️'], ['ങ', 'nga', 'മാങ്ങ', 'maanga', 'mango', '🥭'],
+  ['ച', 'cha', 'ചന്ദ്രൻ', 'chandran', 'moon', '🌙'], ['ഛ', 'chha', 'ഛത്രം', 'chhathram', 'umbrella', '☂️'], ['ജ', 'ja', 'ജനൽ', 'janal', 'window', '🪟'], ['ഝ', 'jha', '', '', '', ''], ['ഞ', 'nya', 'ഞണ്ട്', 'nyandu', 'crab', '🦀'],
+  ['ട', 'ta', 'ടയർ', 'tayar', 'tyre', '🛞'], ['ഠ', 'tta', 'പാഠം', 'paattam', 'lesson', '📖'], ['ഡ', 'da', 'ഡബ്ബ', 'dabba', 'tin box', '🥫'], ['ഢ', 'dha', '', '', '', ''], ['ണ', 'na', 'വീണ', 'veena', 'veena', '🪕'],
+  ['ത', 'tha', 'തത്ത', 'thatha', 'parrot', '🦜'], ['ഥ', 'thha', 'രഥം', 'ratham', 'chariot', '🛞'], ['ദ', 'da', 'ദോശ', 'dosha', 'dosa', '🫓'], ['ധ', 'dha', 'ധാന്യം', 'dhaanyam', 'grain', '🌾'], ['ന', 'na', 'നായ', 'naaya', 'dog', '🐕'],
+  ['പ', 'pa', 'പശു', 'pashu', 'cow', '🐄'], ['ഫ', 'pha', 'ഫലം', 'phalam', 'fruit', '🍎'], ['ബ', 'ba', 'ബസ്', 'bus', 'bus', '🚌'], ['ഭ', 'bha', 'ഭരണി', 'bharani', 'jar', '🏺'], ['മ', 'ma', 'മരം', 'maram', 'tree', '🌳'],
+  ['യ', 'ya', 'യന്ത്രം', 'yanthram', 'machine', '⚙️'], ['ര', 'ra', 'രണ്ട്', 'randu', 'two', '2️⃣'], ['ല', 'la', 'ലോറി', 'lorry', 'lorry', '🚚'], ['വ', 'va', 'വീട്', 'veedu', 'house', '🏠'],
+  ['ശ', 'sha', 'ശംഖ്', 'shankhu', 'conch shell', '🐚'], ['ഷ', 'sha', 'ഷർട്ട്', 'shirt', 'shirt', '👕'], ['സ', 'sa', 'സൂര്യൻ', 'sooryan', 'sun', '☀️'], ['ഹ', 'ha', 'ഹംസം', 'hamsam', 'swan', '🦢'],
+  ['ള', 'lla', 'വള', 'vala', 'bangle', '⭕'], ['ഴ', 'zha', 'മഴ', 'mazha', 'rain', '🌧️'], ['റ', 'rra', 'റോസ്', 'rose', 'rose', '🌹']];
+// words: [word, parts, sound, meaning, picture]; the first two sets have no vowel signs
+const ML_W2 = [['മല', 'മ-ല', 'mala', 'mountain', '⛰️'], ['വല', 'വ-ല', 'vala', 'net', '🕸️'], ['തല', 'ത-ല', 'thala', 'head', '👤'], ['പന', 'പ-ന', 'pana', 'palm tree', '🌴'],
+  ['കട', 'ക-ട', 'kada', 'shop', '🏪'], ['വള', 'വ-ള', 'vala', 'bangle', '⭕'], ['മഴ', 'മ-ഴ', 'mazha', 'rain', '🌧️'], ['തറ', 'ത-റ', 'thara', 'floor', '🟫'], ['കര', 'ക-ര', 'kara', 'shore', '🏖️']];
+const ML_W3 = [['തവള', 'ത-വ-ള', 'thavala', 'frog', '🐸'], ['കടല', 'ക-ട-ല', 'kadala', 'peanut', '🥜'], ['പറവ', 'പ-റ-വ', 'parava', 'bird', '🐦'], ['പലക', 'പ-ല-ക', 'palaka', 'wooden board', '🪵'], ['അമര', 'അ-മ-ര', 'amara', 'beans', '🫛']];
+const ML_WMORE = [['അമ്മ', 'അ-മ്മ', 'amma', 'mother', '👩'], ['അച്ഛൻ', 'അ-ച്ഛൻ', 'achhan', 'father', '👨'], ['ആന', 'ആ-ന', 'aana', 'elephant', '🐘'], ['പൂച്ച', 'പൂ-ച്ച', 'poocha', 'cat', '🐈'],
+  ['നായ', 'നാ-യ', 'naaya', 'dog', '🐕'], ['പശു', 'പ-ശു', 'pashu', 'cow', '🐄'], ['കോഴി', 'കോ-ഴി', 'kozhi', 'hen', '🐔'], ['മീൻ', 'മീ-ൻ', 'meen', 'fish', '🐟'],
+  ['കിളി', 'കി-ളി', 'kili', 'little bird', '🐦'], ['പൂവ്', 'പൂ-വ്', 'poovu', 'flower', '🌸'], ['ഇല', 'ഇ-ല', 'ila', 'leaf', '🍃'], ['മരം', 'മ-രം', 'maram', 'tree', '🌳'],
+  ['വീട്', 'വീ-ട്', 'veedu', 'house', '🏠'], ['സൂര്യൻ', 'സൂ-ര്യൻ', 'sooryan', 'sun', '☀️'], ['ചന്ദ്രൻ', 'ച-ന്ദ്രൻ', 'chandran', 'moon', '🌙'], ['നക്ഷത്രം', 'ന-ക്ഷ-ത്രം', 'nakshathram', 'star', '⭐'],
+  ['പൂമ്പാറ്റ', 'പൂ-മ്പാ-റ്റ', 'poombaatta', 'butterfly', '🦋'], ['തേൻ', 'തേ-ൻ', 'then', 'honey', '🍯'], ['പാൽ', 'പാ-ൽ', 'paal', 'milk', '🥛'], ['പുസ്തകം', 'പു-സ്ത-കം', 'pusthakam', 'book', '📖']];
+const ML_TIPS = (() => {
+  const t = {};
+  const add = (letters, tip) => letters.split(' ').forEach(l => { t[l] = (t[l] ? t[l] + ' ' : '') + tip; });
+  add('ക ഖ ഗ ഘ ങ', 'Make the sound at the back of your mouth.');
+  add('ച ഛ ജ ഝ ഞ', 'Press the middle of your tongue to the top of your mouth.');
+  add('ട ഠ ഡ ഢ ണ', 'Curl your tongue back and tap the top of your mouth.');
+  add('ത ഥ ദ ധ ന', 'Touch your tongue to your top teeth.');
+  add('പ ഫ ബ ഭ മ', 'Close your lips, then open them.');
+  add('ഖ ഘ ഛ ഝ ഠ ഢ ഥ ധ ഫ ഭ', 'Let out a puff of air!');
+  add('ങ ഞ ണ ന മ', 'Let it hum in your nose.');
+  Object.assign(t, { 'അ': 'Open your mouth a little. A short sound.', 'ആ': 'Open your mouth wide. A long sound.', 'ഇ': 'Smile. A short sound.', 'ഈ': 'Smile and hold it long.',
+    'ഉ': 'Make your lips round. A short sound.', 'ഊ': 'Make your lips round and hold it long.', 'ഋ': 'Say “ri” quickly.', 'എ': 'Smile a little. A short “e”.', 'ഏ': 'Smile a little and hold it long.',
+    'ഐ': 'Open a bit wider and say “ai”.', 'ഒ': 'Round your lips. A short “o”.', 'ഓ': 'Round your lips and hold it long.', 'ഔ': 'Open round lips and say “au”.', 'അം': 'Finish with a hum in your nose.', 'അഃ': 'Finish with a soft breath.',
+    'യ': 'Let your tongue glide, like “yes”.', 'ര': 'Flick the tip of your tongue softly.', 'ല': 'Touch your tongue tip behind your top teeth.', 'വ': 'Bring your bottom lip close to your top teeth.',
+    'ശ': 'Say a soft “shh”.', 'ഷ': 'Say “sh” with your tongue curled back.', 'സ': 'Hiss like a little snake.', 'ഹ': 'Breathe out gently.',
+    'ള': 'Curl your tongue back and say a heavy “l”.', 'ഴ': 'Curl your tongue back without touching the top, and say “zha”.', 'റ': 'Tap your tongue tip strongly for a hard “r”.' });
+  return t;
+})();
+const ML_READS = [
+  { title: 'പൂമ്പാറ്റ', en: 'The Butterfly', text: 'ഇത് ഒരു പൂമ്പാറ്റ. പൂമ്പാറ്റയ്ക്ക് ചുവന്ന ചിറകുണ്ട്. അത് പൂവിൽ ഇരിക്കുന്നു. അത് തേൻ കുടിക്കുന്നു.',
+    mean: 'This is a butterfly. The butterfly has red wings. It is sitting on a flower. It drinks nectar.', q: ['പൂമ്പാറ്റ എവിടെ ഇരിക്കുന്നു?', 'Where is the butterfly sitting?', ['പൂവിൽ', 'മരത്തിൽ', 'വീട്ടിൽ'], 0] },
+  { title: 'എന്റെ പൂച്ച', en: 'My Cat', text: 'ഇത് എന്റെ വീട്. വീട്ടിൽ ഒരു പൂച്ചയുണ്ട്. പൂച്ച പാൽ കുടിക്കുന്നു. എനിക്ക് പൂച്ചയെ ഇഷ്ടമാണ്.',
+    mean: 'This is my house. There is a cat in the house. The cat drinks milk. I like the cat.', q: ['പൂച്ച എന്ത് കുടിക്കുന്നു?', 'What does the cat drink?', ['വെള്ളം', 'പാൽ', 'തേൻ'], 1] },
+  { title: 'മഴ', en: 'Rain', text: 'ആകാശത്ത് മേഘം വന്നു. മഴ പെയ്തു. തവള ചാടി. കുട്ടികൾ ചിരിച്ചു.',
+    mean: 'A cloud came in the sky. It rained. The frog jumped. The children laughed.', q: ['ആരാണ് ചാടിയത്?', 'Who jumped?', ['പൂച്ച', 'തവള', 'ആന'], 1] },
+  { title: 'ആന', en: 'The Elephant', text: 'ആന വലിയ മൃഗമാണ്. ആനയ്ക്ക് നീണ്ട തുമ്പിക്കൈ ഉണ്ട്. ആന പഴം തിന്നും. എനിക്ക് ആനയെ ഇഷ്ടമാണ്.',
+    mean: 'The elephant is a big animal. The elephant has a long trunk. The elephant eats fruit. I like elephants.', q: ['ആനയ്ക്ക് നീണ്ടത് എന്താണ്?', 'What is long on the elephant?', ['തുമ്പിക്കൈ', 'വാൽ', 'ചെവി'], 0] }];
+// compare what the microphone heard: one spelling for the joined letters, no spaces or dots
+const mnorm = s => s.normalize('NFC').replace(/ണ്‍/g, 'ൺ').replace(/ന്‍/g, 'ൻ').replace(/ര്‍/g, 'ർ').replace(/ല്‍/g, 'ൽ').replace(/ള്‍/g, 'ൾ').replace(/ൌ/g, 'ൗ').replace(/[‌‍\s,.!?-]/g, '');
+
+// ---- English
+const EN_ABC = [['a', 'apple', '🍎', 'Open your mouth wide: a, a, apple.'], ['b', 'ball', '⚽', 'Close your lips, then pop them open.'], ['c', 'cat', '🐱', 'Make the sound at the back of your mouth.'], ['d', 'dog', '🐶', 'Tap your tongue behind your top teeth.'],
+  ['e', 'egg', '🥚', 'Smile a little: e, e, egg.'], ['f', 'fish', '🐟', 'Rest your top teeth on your bottom lip and blow.'], ['g', 'goat', '🐐', 'Make the sound at the back of your mouth, with your voice.'], ['h', 'hat', '🎩', 'Breathe out gently.'],
+  ['i', 'igloo', '🛖', 'Smile a little: i, i, igloo.'], ['j', 'jug', '🏺', 'Push your lips out a little and say “juh”.'], ['k', 'kite', '🪁', 'Make the sound at the back of your mouth.'], ['l', 'lion', '🦁', 'Touch your tongue behind your top teeth.'],
+  ['m', 'mango', '🥭', 'Close your lips and hum.'], ['n', 'nest', '🪺', 'Touch your tongue to the top of your mouth and hum.'], ['o', 'orange', '🍊', 'Make your lips round.'], ['p', 'parrot', '🦜', 'Close your lips, then puff them open.'],
+  ['q', 'queen', '👸', 'Q likes U. Together they say “kw”.'], ['r', 'rabbit', '🐇', 'Pull your tongue back a little and growl softly.'], ['s', 'sun', '☀️', 'Hiss like a little snake.'], ['t', 'tiger', '🐯', 'Tap your tongue behind your top teeth with a puff.'],
+  ['u', 'umbrella', '☂️', 'Open your mouth a little: u, u, umbrella.'], ['v', 'van', '🚐', 'Rest your top teeth on your bottom lip and buzz.'], ['w', 'watch', '⌚', 'Make your lips round, then open them.'], ['x', 'x-ray', '🩻', 'At the end of a word, x says “ks”, like box.'],
+  ['y', 'yo-yo', '🪀', 'Smile and let your tongue glide.'], ['z', 'zebra', '🦓', 'Buzz like a bee.']];
+const EN_CAP = EN_ABC.map(([l, w, pic]) => [l.toUpperCase(), SOUND[l], w, w, '', pic]);
+const EN_SMALL = EN_ABC.map(([l, w, pic]) => [l, SOUND[l], w, w, '', pic]);
+const EN_TIPS = Object.fromEntries(EN_ABC.flatMap(([l, , , tip]) => [[l, tip], [l.toUpperCase(), tip]]));
+const enWords = list => list.split(', ').map(s => { const [w, pic] = s.split(' '); return [w, [...w].join('-'), w, '', pic]; });
+const EN_WSETS = {
+  a: ['a', enWords('cat 🐱, hat 🎩, bat 🦇, man 👨, van 🚐, bag 👜')], e: ['e', enWords('hen 🐔, pen 🖊️, ten 🔟, bed 🛏️, net 🥅, leg 🦵')],
+  i: ['i', enWords('pig 🐷, pin 📌, bin 🗑️, lip 👄, six 6️⃣, zip 🤐')], o: ['o', enWords('dog 🐶, box 📦, pot 🍲, fox 🦊, log 🪵, mop 🧹')],
+  u: ['u', enWords('sun ☀️, bus 🚌, cup ☕, bug 🐞, nut 🌰, hut 🛖')] };
+const EN_READS = [
+  { title: 'My Cat', en: 'Short a', text: 'I have a cat. My cat is fat. The cat sat on a mat.', q: ['Where did the cat sit?', '', ['on a mat', 'on a bus', 'in a box'], 0] },
+  { title: 'The Red Hen', en: 'Short e', text: 'This is a hen. The hen is red. The hen is in a pen.', q: ['What colour is the hen?', '', ['blue', 'red', 'green'], 1] },
+  { title: 'Fun in the Sun', en: 'Short u', text: 'I see the sun. The sun is hot. I run and have fun.', q: ['How is the sun?', '', ['cold', 'wet', 'hot'], 2] },
+  { title: 'My Dog', en: 'Short o', text: 'I have a dog. My dog can run. My dog can hop. I love my dog.', q: ['What can the dog do?', '', ['fly', 'run', 'swim'], 1] }];
+
+// ---- what differs between the three language gardens
+const letterWord = ([ch]) => LETTER[ch.toLowerCase()];
+const LANGS = {
+  hi: {
+    name: 'Hindi', title: 'हिंदी Garden', code: 'hi-IN', cls: 'dv', font: '"Baloo 2", "Noto Sans Devanagari", sans-serif',
+    tabs: ['अक्षर', 'सुनो', 'लिखो', 'शब्द', 'पढ़ो'],
+    sets: [['swar', 'स्वर', 'Vowels', SWAR], ['vyanjan', 'व्यंजन', 'Consonants', VYANJAN]],
+    skip: ['अः', 'ङ', 'ञ', 'ण', 'ष', 'क्ष', 'त्र', 'ज्ञ'],   // too hard to tell apart by ear
+    listen: ['शब्द', [...HW2, ...HW3]], wsets: HSETS, extra: ['क', 'म', 'र', 'ल', 'प', 'न', 'स'], reads: HREADS, tips: HTIPS, norm: hnorm,
+    name_: ([ch]) => ch, shown: (ch, w) => `${ch} से ${w}`, spoken: ([ch, , w]) => `${ch} से ${w}`, roman: ([, rom, , wr]) => `${rom} se ${wr}`,
+    note: ([ch, , , wr, mean]) => `${ch} se ${wr} — ${mean}`,
+    praise: () => pick([`शाबाश${kidName ? ' ' + kidName : ''}!`, 'बहुत अच्छे!', 'वाह! बहुत बढ़िया!']), praiseRom: 'shaabaash',
+    correct: 'सही जवाब!', itIs: x => `यह ${x} है`
+  },
+  ml: {
+    name: 'Malayalam', title: 'മലയാളം Garden', code: 'ml-IN', cls: 'ml', font: '"Baloo Chettan 2", "Noto Sans Malayalam", sans-serif',
+    tabs: ['അക്ഷരം', 'കേൾക്കൂ', 'എഴുതൂ', 'വാക്ക്', 'വായന'],
+    sets: [['swar', 'സ്വരം', 'Vowels', ML_SWAR], ['vyanjan', 'വ്യഞ്ജനം', 'Consonants', ML_VYANJAN]],
+    skip: ['അഃ', 'ങ', 'ഞ', 'ണ', 'ഷ', 'ഠ', 'ഥ', 'ഝ', 'ഢ', 'ള', 'ഴ', 'റ'],
+    listen: ['വാക്ക്', [...ML_W2, ...ML_W3]],
+    wsets: { two: ['2 അക്ഷരം', ML_W2], three: ['3 അക്ഷരം', ML_W3], more: ['കൂടുതൽ More', ML_WMORE] },
+    extra: ['ക', 'മ', 'ര', 'ല', 'പ', 'ന', 'സ'], reads: ML_READS, tips: ML_TIPS, norm: mnorm,
+    name_: ([ch]) => ch, shown: (ch, w) => `${ch} – ${w}`, spoken: ([ch, , w]) => `${ch}, ${w}`, roman: ([, rom, , wr]) => `${rom}, ${wr}`,
+    note: ([, , , wr, mean]) => `${wr} — ${mean}`,
+    praise: () => pick(['വളരെ നല്ലത്!', 'കൊള്ളാം!', 'ശാബാഷ്!']), praiseRom: 'valare nallathu',
+    correct: 'ശരിയാണ്!', itIs: x => `ഇത് ${x} ആണ്`
+  },
+  en: {
+    name: 'English', title: 'English Garden', code: 'en-IN', cls: 'en', font: 'Andika, "Baloo 2", sans-serif', ruled: true,
+    tabs: ['ABC', '👂', '✏️', 'cat', '📖'],
+    sets: [['cap', 'ABC', 'Capital', EN_CAP], ['small', 'abc', 'Small', EN_SMALL]],
+    skip: [],
+    listen: ['cat', Object.values(EN_WSETS).flatMap(s => s[1])], wsets: EN_WSETS, extra: [...'bdfgmnprst'], reads: EN_READS, tips: EN_TIPS,
+    norm: s => s.toLowerCase().replace(/[^a-z']/g, ''),
+    name_: letterWord, shown: (ch, w) => `${ch} for ${w}`, spoken: it => `${letterWord(it)}, for ${it[2]}`, roman: ([ch, , w]) => `${ch.toUpperCase()} for ${w}`,
+    note: ([, rom]) => `Sound: “${rom}”`, partSay: p => SOUND[p] || p,
+    praise: () => pick([`Well done${nm()}!`, 'Super!', 'Brilliant!']), correct: 'That is right!', itIs: x => `That is ${x}`
+  }
+};
+
+// ---- state and speech
+Object.entries(LANGS).forEach(([id, L]) => { L.id = id; L.st = { tab: 'letters', set: L.sets[0][0], li: 0, wset: Object.keys(L.wsets)[0], wi: 0, ri: 0, q: L.sets[0][0] }; });
+let lg = LANGS.hi, hRun = 0, hFilled = 0, hMean = false, hPlaying = false, hAns = null, hOpts = [], hSolved = false;
+function langVoice(code) {
+  if (!('speechSynthesis' in window)) return null;
+  const re = new RegExp(`^${code.slice(0, 2)}(-|_|$)`, 'i');
+  return speechSynthesis.getVoices().find(v => re.test(v.lang)) || null;
+}
+// the device lists voices, but none can read this language
+const noVoice = () => lg !== LANGS.en && 'speechSynthesis' in window && speechSynthesis.getVoices().length > 0 && !langVoice(lg.code);
+function gSpeak(text, { rate = 0.8, pitch = 1.35, rom } = {}) {
+  if (lg === LANGS.en) return speak(text, { rate, pitch: 1.5 });
+  // Without a voice for this script, read the English spelling instead of staying silent.
+  if (noVoice()) return rom ? speak(rom, { rate, pitch }) : wait(500 + text.length * 90);
+  return new Promise(res => {
+    if (!voiceOn || !('speechSynthesis' in window)) return setTimeout(res, 500 + text.length * 90);
+    try {
+      const u = new SpeechSynthesisUtterance(text), v = langVoice(lg.code); u.lang = lg.code; if (v) u.voice = v; u.rate = rate; u.pitch = pitch;
+      let done = false; const fin = () => { if (!done) { done = true; res(); } };
+      u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); setTimeout(fin, 3000 + text.length * 160);
+    } catch (e) { res(); }
+  });
+}
+const hush = () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); };
 // leaving a screen stops its speech and any microphone request
-function hStop() { hPlaying = false; micState.lang = null; micState.onFinal = null; micState.onInterim = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); return ++hRun; }
+function hStop() { hPlaying = false; micState.lang = null; micState.onFinal = null; micState.onInterim = null; hush(); return ++hRun; }
 // "Say it": the child repeats, and the microphone checks when there is one
-async function hSayIt(show, sound, accept) {
+async function sayBack({ show, prompt, lang, hear, matches, praise }) {
   const run = hStop();
-  if (hTab === 'letters') hLettersView();
   if (micState.usable && !micState.blocked) {
-    await speakHi(show, { rate: 0.65 }); if (run !== hRun) return;
-    await say(`Your turn${nm()}! Hold the microphone and say ${sound}.`); if (run !== hRun) return;
-    micState.lang = 'hi-IN';
-    micState.onFinal = heard => {
+    const check = heard => {
       micState.lang = null;
-      const h = hnorm(heard);
-      if (accept.some(([a, whole]) => whole ? h === hnorm(a) : h.includes(hnorm(a)))) { stars++; updStars(); spinT = 1; speakHi(SHABASH()); bubbleSet(`${SHABASH()} You said ${show}!`, 3000); }
-      else say(`Good try${nm()}! Listen once more, then try again.`).then(() => { if (run === hRun) speakHi(show, { rate: 0.55 }); });
+      if (matches(heard)) { stars++; updStars(); spinT = 1; const p = praise(); bubbleSet(`${p} You said ${show}!`, 3000); }
+      else say(`Good try${nm()}! Listen once more, then try again.`).then(() => { if (run === hRun) hear(0.55); });
     };
+    // ready before Bella speaks, so a child who presses the mic early is still heard
+    micState.lang = lang; micState.onFinal = check;
+    const over = () => run !== hRun || micState.on || micState.onFinal !== check;
+    await hear(0.65); if (over()) return;
+    await say(`Your turn${nm()}! Hold the microphone and say ${prompt}.`); if (over()) return;
     flashMic();
   } else {
     await say(`Say it with me${nm()}! Listen, then you say it.`); if (run !== hRun) return;
-    await speakHi(show, { rate: 0.6 }); await wait(2200); if (run !== hRun) return;
-    speakHi(SHABASH()); bubbleSet(`${SHABASH()} Great job saying ${sound}!`, 3000);
+    await hear(0.6); await wait(2200); if (run !== hRun) return;
+    const p = praise(); bubbleSet(`${p} Great job saying ${prompt}!`, 3000);
   }
 }
-const hList = () => hSet === 'swar' ? SWAR : VYANJAN;
-const noHiNote = () => hiVoice ? '' : '<p class="pnote hn">No Hindi voice was found on this device, so Bella may say Hindi with an English accent. Chrome on Android and Windows usually has one.</p>';
-function hindiOpen(tab) {
-  stopActivity(); hRun++; if (tab) hTab = tab;
-  const tabs = [['letters', 'अक्षर', 'Letters'], ['listen', 'सुनो', 'Listen'], ['write', 'लिखो', 'Write'], ['words', 'शब्द', 'Words'], ['read', 'पढ़ो', 'Read']];
-  openPanel('हिंदी Garden', `<div class="seg htabs">${tabs.map(([k, h, e]) => `<button class="${hTab === k ? 'on' : ''}" data-htab="${k}"><span class="dv">${h}</span> ${e}</button>`).join('')}</div><div id="hbody"></div>${noHiNote()}`);
-  ({ letters: hLetters, listen: hListen, write: hWrite, words: hWords, read: hRead })[hTab]();
+// speaks the praise in the garden's language and returns it for the bubble
+function gPraise() { const p = lg.praise(); gSpeak(p, { rom: lg.praiseRom }); return p; }
+function gSayIt(show, rom, accept) {
+  sayBack({
+    show, prompt: rom, lang: lg.code, praise: gPraise, hear: rate => gSpeak(show, { rate, rom }),
+    matches: heard => { const h = lg.norm(heard); return accept.some(([a, whole]) => whole ? h === lg.norm(a) : h.includes(lg.norm(a))); }
+  });
 }
+
+// ---- the garden panel
+const tabBar = (tabs, on, attr, cls) => `<div class="seg htabs">${tabs.map(([k, top, label]) => `<button class="${on === k ? 'on' : ''}" data-${attr}="${k}"><span class="nt ${cls}">${top}</span> ${label}</button>`).join('')}</div>`;
+const segBar = (items, on, attr, cls = '') => `<div class="seg">${items.map(([k, label]) => `<button class="${cls} ${on === k ? 'on' : ''}" data-${attr}="${k}">${label}</button>`).join('')}</div>`;
+const footer = (back, next, label, backAttr = 'h') => `<div class="wfoot">${back ? `<button class="pbtn alt" data-${backAttr}="${back}">Back</button>` : ''}<span class="stars">★ ${stars}</span><button class="pbtn" data-${backAttr}="${next}">${label}</button></div>`;
+const voiceNote = () => lg === LANGS.en || langVoice(lg.code) ? '' : `<p class="pnote hn">No ${lg.name} voice was found on this device, so ${lg.name} may sound wrong or stay silent. Add ${lg.name} in the device’s text-to-speech settings.</p>`;
+function gardenOpen(id, tab) {
+  stopActivity(); lg = LANGS[id]; if (tab) lg.st.tab = tab;
+  const names = ['Letters', 'Listen', 'Write', 'Words', 'Read'];
+  const tabs = ['letters', 'listen', 'write', 'words', 'read'].map((k, i) => [k, lg.tabs[i], names[i]]);
+  openPanel(lg.title, `${tabBar(tabs, lg.st.tab, 'htab', lg.cls)}<div id="hbody"></div>${voiceNote()}`);
+  ({ letters: hLetters, listen: hListen, write: hWrite, words: hWords, read: hRead })[lg.st.tab]();
+}
+const hList = () => lg.sets.find(s => s[0] === lg.st.set)[3];
+const hItem = () => hList()[lg.st.li % hList().length];
+const setBar = () => segBar(lg.sets.map(([k, n, e]) => [k, `<span class="${lg.cls}">${n}</span> ${e}`]), lg.st.set, 'hset');
+
 // ---- letters
 function hLetters() { hStop(); hLettersView(); hLetterHear(); }
 function hLettersView() {
-  const L = hList(), [ch, rom, w, wr, mean, pic] = L[hLi % L.length];
-  $('hbody').innerHTML = `
-    <div class="seg"><button class="${hSet === 'swar' ? 'on' : ''}" data-hset="swar"><span class="dv">स्वर</span> Vowels</button><button class="${hSet === 'vyanjan' ? 'on' : ''}" data-hset="vyanjan"><span class="dv">व्यंजन</span> Consonants</button></div>
-    <div class="hcard"><div class="hbig dv">${ch}</div><div><div class="hrom">“${rom}”</div>
-      ${w ? `<div class="hex"><span class="hpic" aria-hidden="true">${pic}</span><span class="dv">${ch} से ${w}</span></div><div class="pnote">${ch} se ${wr} — ${mean}</div>` : '<div class="pnote">This letter is mostly used inside other words.</div>'}</div></div>
-    <p class="htip"><span aria-hidden="true">👄</span> ${HTIPS[ch] || ''}</p>
+  const L = hList(), it = hItem(), [ch, rom, w, , , pic] = it, c = lg.cls, en = lg === LANGS.en;
+  $('hbody').innerHTML = `${setBar()}
+    <div class="hcard"><div class="hbig ${c}">${ch}</div><div><div class="hrom">${en ? `${ch.toUpperCase()} ${ch.toLowerCase()}` : `“${rom}”`}</div>
+      ${w ? `<div class="hex"><span class="hpic" aria-hidden="true">${pic}</span><span class="${c}">${lg.shown(ch, w)}</span></div><div class="pnote">${lg.note(it)}</div>` : '<div class="pnote">This letter is mostly used inside other words.</div>'}</div></div>
+    <p class="htip"><span aria-hidden="true">👄</span> ${lg.tips[ch] || ''}</p>
     <div class="prow wrap"><button class="pbtn" data-h="lhear">Hear it</button><button class="pbtn" data-h="lsay">Say it</button><button class="pbtn" data-h="lall">${hPlaying ? 'Stop' : 'Play all'}</button><button class="pbtn" data-h="lwrite">Write it</button></div>
-    <div class="hgrid">${L.map((x, i) => `<button class="hl dv ${i === hLi % L.length ? 'on' : ''}" data-hli="${i}" aria-label="${x[1]}">${x[0]}</button>`).join('')}</div>
-    <div class="wfoot"><button class="pbtn alt" data-h="lprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="lnext">Next letter</button></div>`;
+    <div class="hgrid">${L.map((x, i) => `<button class="hl ${c} ${i === lg.st.li % L.length ? 'on' : ''}" data-hli="${i}" aria-label="${x[0]} ${x[1]}">${x[0]}</button>`).join('')}</div>
+    ${footer('lprev', 'lnext', 'Next letter')}`;
+}
+async function sayLetter(it, run, rate = 0.7) {
+  const [, rom, w] = it;
+  await gSpeak(lg.name_(it), { rate, rom }); if (run !== hRun) return;
+  await wait(250);
+  if (w) await gSpeak(lg.spoken(it), { rate: rate + 0.1, rom: lg.roman(it) });
+}
+async function hLetterHear() {
+  const run = ++hRun, it = hItem(), [ch, , w, wr, mean] = it;
+  bubbleSet(w ? `${ch} … ${lg.shown(ch, w)}` : ch, 4000);
+  await sayLetter(it, run); if (run !== hRun) return;
+  if (mean) bubbleSet(`${lg.roman(it)} — ${wr} means “${mean}”!`, 3500);
 }
 async function hPlayAll() {
   if (hPlaying) { hStop(); hLettersView(); return; }
   const run = hStop(), L = hList(); hPlaying = true;
-  for (let i = hLi % L.length; i < L.length; i++) {
+  for (let i = lg.st.li % L.length; i < L.length; i++) {
     if (run !== hRun || !$('hbody')) return;
-    hLi = i; hLettersView();
+    lg.st.li = i; hLettersView();
     const [ch, , w] = L[i];
-    bubbleSet(w ? `${ch} … ${ch} से ${w}` : ch, 3000);
-    await speakHi(ch, { rate: 0.7 }); if (run !== hRun) return;
-    if (w) await speakHi(`${ch} से ${w}`, { rate: 0.8 });
+    bubbleSet(w ? `${ch} … ${lg.shown(ch, w)}` : ch, 3000);
+    await sayLetter(L[i], run); if (run !== hRun) return;
     await wait(500);
   }
   if (run !== hRun || !$('hbody')) return;
-  hPlaying = false; hLi = 0; hLettersView();
+  hPlaying = false; lg.st.li = 0; hLettersView();
 }
 function hLetterSay() {
-  const [ch, rom, w, wr] = hList()[hLi % hList().length];
+  const it = hItem(), [ch, rom, w] = it;
+  hStop(); hLettersView();
   // a single sound is hard for the microphone, so the example word counts too
-  hSayIt(w ? `${ch} से ${w}` : ch, w ? `${rom}, ${rom} se ${wr}` : rom, w ? [[w], [ch, true]] : [[ch, true]]);
+  gSayIt(w ? lg.shown(ch, w) : ch, w ? (lg === LANGS.en ? lg.roman(it) : `${rom}, ${lg.roman(it)}`) : rom, w ? [[w], [ch, true]] : [[ch, true]]);
 }
+
 // ---- listen: hear a sound and tap it
+function listenPool() {
+  if (lg.st.q === 'words') return lg.listen[1].map(([w, , rom]) => ({ show: w, say: w, rom }));
+  return lg.sets.find(s => s[0] === lg.st.q)[3].filter(x => !lg.skip.includes(x[0])).map(it => ({ show: it[0], say: lg.name_(it), rom: it[1] }));
+}
 function hListen() {
   hStop();
-  const skip = ['अः', 'ङ', 'ञ', 'ण', 'ष', 'क्ष', 'त्र', 'ज्ञ'];   // too hard to tell apart by ear
-  const pool = hQSet === 'words' ? [...HW2, ...HW3].map(x => x[0]) : (hQSet === 'swar' ? SWAR : VYANJAN).map(x => x[0]).filter(c => !skip.includes(c));
-  hOpts = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
-  hAns = pick(hOpts.filter(o => o !== hAns)); hSolved = false;
+  const seen = new Set(), last = hAns && hAns.show;
+  hOpts = listenPool().sort(() => Math.random() - 0.5).filter(o => {
+    // two choices must never look alike, or sound alike when only the English spelling can be read
+    const key = noVoice() ? o.rom : o.show; if (seen.has(key)) return false; seen.add(key); return true;
+  }).slice(0, 4);
+  hAns = pick(hOpts.filter(o => o.show !== last)); hSolved = false;
+  const sets = [...lg.sets.map(([k, n, e]) => [k, n, e === 'Consonants' ? 'Letters' : e]), ['words', lg.listen[0], 'Words']];
   $('hbody').innerHTML = `
-    <div class="seg">${[['swar', 'स्वर', 'Vowels'], ['vyanjan', 'व्यंजन', 'Letters'], ['words', 'शब्द', 'Words']].map(([k, h, e]) => `<button class="${hQSet === k ? 'on' : ''}" data-hq="${k}"><span class="dv">${h}</span> ${e}</button>`).join('')}</div>
-    <p class="pnote">Listen, then tap what you heard.</p>
+    ${segBar(sets.map(([k, n, e]) => [k, `<span class="${lg.cls}">${n}</span> ${e}`]), lg.st.q, 'hq')}
+    <p class="pnote lnote">Listen, then tap what you heard.</p>
     <div class="prow wrap"><button class="pbtn" data-h="qplay">🔊 Play again</button><button class="pbtn" data-h="qslow">Slowly</button></div>
-    <div class="listen">${hOpts.map((o, k) => `<button class="opt dv" data-hpick="${k}">${esc(o)}</button>`).join('')}</div>
-    <div class="wfoot"><span class="stars">★ ${stars}</span><button class="pbtn" data-h="qnext">Next one</button></div>`;
+    <div class="listen">${hOpts.map((o, k) => `<button class="opt ${lg.cls}" data-hpick="${k}">${esc(o.show)}</button>`).join('')}</div>
+    ${footer('', 'qnext', 'Next one')}`;
   hQPlay(0.7);
 }
 function hQPlay(rate) {
   if (!voiceOn) { bubbleSet('Tap the speaker button to turn my voice on, then play again.', 4000); return; }
   bubbleSet('Which one did you hear?', 3000);
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  speakHi(hAns, { rate });
+  hush();
+  gSpeak(hAns.say, { rate, rom: hAns.rom });
 }
 async function hPick(b) {
   if (hSolved || b.disabled) return;
-  const said = hOpts[+b.dataset.hpick], run = ++hRun;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  if (said === hAns) {
+  const got = hOpts[+b.dataset.hpick], run = ++hRun;
+  hush();
+  if (got.show === hAns.show) {
     hSolved = true; b.classList.add('right'); stars++; updStars(); spinT = 1;
-    bubbleSet(`${SHABASH()} That was ${said}!`, 3000); speakHi(SHABASH());
+    bubbleSet(`${gPraise()} That was ${got.show}!`, 3000);
   } else {
     b.classList.add('wrong'); b.disabled = true;
-    bubbleSet(`That one is ${said}. Listen again!`, 3000);
-    await speakHi(`यह ${said} है`, { rate: 0.75 }); await wait(500);
-    if (run === hRun) speakHi(hAns, { rate: 0.6 });
+    bubbleSet(`That one is ${got.show}. Listen again!`, 3000);
+    await gSpeak(lg.itIs(got.say), { rate: 0.75, rom: got.rom }); await wait(500);
+    if (run === hRun) gSpeak(hAns.say, { rate: 0.6, rom: hAns.rom });
   }
 }
-async function hLetterHear() {
-  const run = ++hRun, [ch, rom, w, wr, mean] = hList()[hLi % hList().length];
-  bubbleSet(w ? `${ch} … ${ch} से ${w}` : ch, 4000);
-  await speakHi(ch, { rate: 0.7 }); if (run !== hRun) return;
-  await wait(250);
-  if (w) { await speakHi(`${ch} से ${w}`, { rate: 0.8 }); if (run !== hRun) return; }
-  if (mean) bubbleSet(`${ch} se ${wr} — ${wr} means “${mean}”!`, 3500);
-}
-// ---- write (trace)
+
+// ---- write (trace): also used for numbers in the Maths Garden
 let tr = null;
+const traceHtml = (label, attr) => `
+    <div class="tracewrap"><canvas id="trace" aria-label="Tracing area for ${label}"></canvas></div>
+    <div class="prow wrap"><button class="pbtn" data-${attr}="tcheck">Check</button><button class="pbtn" data-${attr}="tshow">Show me</button><button class="pbtn alt" data-${attr}="tclear">Clear</button><button class="pbtn alt" data-${attr}="lhear">Hear it</button></div>`;
 function hWrite() {
   hStop();
-  const L = hList(), [ch, rom] = L[hLi % L.length];
-  $('hbody').innerHTML = `
-    <p class="pnote tracenote">Trace the letter <b class="dv">${ch}</b> (“${rom}”) with your finger:</p>
-    <div class="tracewrap"><canvas id="trace" aria-label="Tracing area for ${rom}"></canvas></div>
-    <div class="prow wrap"><button class="pbtn" data-h="tcheck">Check</button><button class="pbtn" data-h="tshow">Show me</button><button class="pbtn alt" data-h="tclear">Clear</button><button class="pbtn alt" data-h="lhear">Hear it</button></div>
-    <div class="wfoot"><button class="pbtn alt" data-h="lprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="lnext">Next letter</button></div>`;
-  setupTrace(ch);
-  say(`${nmc()}let's write ${rom}! Trace over the letter with your finger.`);
+  const it = hItem(), [ch, rom] = it, name = lg === LANGS.en ? ch.toUpperCase() : rom;
+  $('hbody').innerHTML = `<div class="wsets">${setBar()}</div>
+    <p class="pnote tracenote">Trace the letter <b class="${lg.cls}">${ch}</b> (“${name}”) with your finger:</p>
+    ${traceHtml(name, 'h')}${footer('lprev', 'lnext', 'Next letter')}`;
+  setupTrace(ch, lg.font, lg.ruled, () => { gPraise(); say(pick([`Wonderful writing${nm()}! You wrote ${name}!`, `Perfect${nm()}! That letter looks beautiful!`])); });
+  say(`${nmc()}let's write ${name}! Trace over the letter with your finger.`);
 }
-async function setupTrace(ch) {
+// ruled: four notebook lines, with the letter standing on the third one
+async function setupTrace(ch, font, ruled, onGood) {
   const c = $('trace'); if (!c) return;
-  const S = Math.min(280, c.parentElement.clientWidth || 280, Math.max(innerHeight < 400 ? 130 : 170, innerHeight * 0.34)), dpr = Math.min(devicePixelRatio || 1, 2);
-  c.style.width = S + 'px'; c.width = c.height = Math.round(S * dpr);
-  const W = c.width, fnt = `700 ${Math.round(W * 0.62)}px "Baloo 2", "Noto Sans Devanagari", sans-serif`;
-  try { await document.fonts.load(fnt, ch); } catch (e) {}
+  const S = Math.min(280, c.parentElement.clientWidth || 280, Math.max(innerHeight < 400 ? 130 : 170, innerHeight * (innerHeight < 700 ? 0.27 : 0.33))), dpr = Math.min(devicePixelRatio || 1, 2);
+  c.style.width = c.style.height = S + 'px'; c.width = c.height = Math.round(S * dpr);
+  const W = c.width, fontAt = px => `700 ${Math.round(px)}px ${font}`;
+  try { await document.fonts.load(fontAt(W * 0.6), ch); } catch (e) {}
+  if (!c.isConnected) return;
   const mk = () => { const o = document.createElement('canvas'); o.width = o.height = W; return o; };
-  const mask = mk(), wide = mk(), ink = mk();
-  const drawGlyph = (cv, extra) => { const x = cv.getContext('2d'); x.font = fnt; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = x.strokeStyle = '#000'; x.fillText(ch, W / 2, W * 0.58); if (extra) { x.lineWidth = extra; x.lineJoin = 'round'; x.strokeText(ch, W / 2, W * 0.58); } };
+  const mask = mk(), wide = mk(), ink = mk(), m = mask.getContext('2d');
+  let px = W * (ruled ? 0.6 : 0.62);
+  m.font = fontAt(px);
+  const wd = m.measureText(ch).width; if (wd > W * 0.84) px *= W * 0.84 / wd;   // wide letters and two digits
+  let lines = [0.3, 0.58, 0.86], y = W * 0.58, base = 'middle';
+  if (ruled) {
+    m.font = fontAt(px); m.textBaseline = 'alphabetic';
+    y = W * 0.7; base = 'alphabetic';
+    lines = [y - m.measureText('H').actualBoundingBoxAscent, y - m.measureText('x').actualBoundingBoxAscent, y, y + m.measureText('p').actualBoundingBoxDescent].map(v => v / W);
+  }
+  const drawGlyph = (cv, extra) => { const x = cv.getContext('2d'); x.font = fontAt(px); x.textAlign = 'center'; x.textBaseline = base; x.fillStyle = x.strokeStyle = '#000'; x.fillText(ch, W / 2, y); if (extra) { x.lineWidth = extra; x.lineJoin = 'round'; x.strokeText(ch, W / 2, y); } };
   drawGlyph(mask); drawGlyph(wide, W * 0.07);
-  tr = { c, W, ch, mask, wide, ink, fnt, drawing: false, last: null };
+  tr = { c, W, ch, mask, wide, ink, lines, onGood, drawing: false, last: null };
   traceRender();
   const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * W]; };
   c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); tr.drawing = true; tr.last = pos(e); stroke(tr.last, tr.last); };
@@ -1279,7 +1490,7 @@ function traceRender(revealFrac) {
   const x = tr.c.getContext('2d'), W = tr.W;
   x.clearRect(0, 0, W, W);
   x.strokeStyle = 'rgba(160,120,150,.25)'; x.lineWidth = 2; x.setLineDash([8, 8]);
-  [0.3, 0.58, 0.86].forEach(y => { x.beginPath(); x.moveTo(0, W * y); x.lineTo(W, W * y); x.stroke(); }); x.setLineDash([]);
+  tr.lines.forEach(y => { x.beginPath(); x.moveTo(0, W * y); x.lineTo(W, W * y); x.stroke(); }); x.setLineDash([]);
   x.globalAlpha = 0.18; x.drawImage(tr.mask, 0, 0); x.globalAlpha = 1;
   if (revealFrac != null) { x.save(); x.beginPath(); x.rect(0, 0, W, W * revealFrac); x.clip(); x.globalAlpha = 0.55; x.drawImage(tr.mask, 0, 0); x.restore(); x.globalAlpha = 1; }
   // ink in accent colour
@@ -1288,7 +1499,7 @@ function traceRender(revealFrac) {
   x.drawImage(tmpC, 0, 0);
 }
 function traceCheck() {
-  if (!tr) return;
+  if (!tr || !tr.c.isConnected) return;
   const W = tr.W, g = c => c.getContext('2d').getImageData(0, 0, W, W).data;
   const m = g(tr.mask), wd = g(tr.wide), ik = g(tr.ink);
   let mc = 0, cov = 0, ic = 0, out = 0;
@@ -1298,147 +1509,370 @@ function traceCheck() {
     if (inI) { ic++; if (!inW) out++; }
   }
   const coverage = mc ? cov / mc : 0, outside = ic ? out / ic : 1;
-  if (coverage > 0.5 && outside < 0.3) {
-    stars++; updStars(); spinT = 1; speakHi(SHABASH());
-    say(pick([`Wonderful writing${nm()}! You wrote ${hList()[hLi % hList().length][1]}!`, `Perfect${nm()}! That letter looks beautiful!`]));
-  } else if (ic === 0) say('Use your finger to trace over the grey letter!');
-  else if (outside >= 0.3) say(`Nice try${nm()}! Try to stay on the grey letter lines.`);
-  else say(`Keep going${nm()}! Trace the whole letter, every part of it.`);
+  if (coverage > 0.5 && outside < 0.3) { stars++; updStars(); spinT = 1; tr.onGood(); }
+  else if (ic === 0) say('Use your finger to trace over the grey shape!');
+  else if (outside >= 0.3) say(`Nice try${nm()}! Try to stay on the grey lines.`);
+  else say(`Keep going${nm()}! Trace every part of it.`);
 }
 async function traceShow() {
   const run = ++hRun;
   for (let k = 0; k <= 30; k++) { if (run !== hRun) return; traceRender(k / 30); await wait(45); }
   await wait(600); if (run === hRun) traceRender();
 }
+const traceClear = () => { if (tr) { tr.ink.getContext('2d').clearRect(0, 0, tr.W, tr.W); traceRender(); } };
+
 // ---- words
+const hWList = () => lg.wsets[lg.st.wset][1];
+const hWord = () => hWList()[lg.st.wi % hWList().length];
 function hWords() {
   hStop();
-  const [w, syl, rom, mean, pic] = hWord(), parts = syl.split('-');
+  const [w, syl, rom, mean, pic] = hWord(), parts = syl.split('-'), c = lg.cls;
   hFilled = 0;
-  const pool = [...parts]; if (parts.length < 4) pool.push(pick(['क', 'म', 'र', 'ल', 'प', 'न', 'स'].filter(x => !parts.includes(x)))); pool.sort(() => Math.random() - 0.5);
+  const pool = [...parts]; if (parts.length < 4) pool.push(pick(lg.extra.filter(x => !parts.includes(x)))); pool.sort(() => Math.random() - 0.5);
+  const sets = Object.entries(lg.wsets).map(([k, [label]]) => [k, lg === LANGS.en ? `“${label}” words` : label]);
   $('hbody').innerHTML = `
-    <div class="seg">${Object.entries(HSETS).map(([k, [label]]) => `<button class="dv ${hWSet === k ? 'on' : ''}" data-hwset="${k}">${label}</button>`).join('')}</div>
-    <div class="wtop"><div class="pic" aria-hidden="true">${pic}</div><div class="wwrap"><div class="word dv" id="hword">${esc(w)}</div><div class="pnote">${rom} — “${mean}”</div>
-      <div class="syl dv" id="hsyl">${parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div></div>
+    ${segBar(lg === LANGS.en ? sets.map(([k]) => [k, k]) : sets, lg.st.wset, 'hwset', c)}
+    <div class="wtop"><div class="pic" aria-hidden="true">${pic}</div><div class="wwrap"><div class="word ${c}" id="hword">${esc(w)}</div>${mean ? `<div class="pnote">${rom} — “${mean}”</div>` : ''}
+      <div class="syl ${c}" id="hsyl">${parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div></div>
     <div class="prow wrap"><button class="pbtn" data-h="whear">Hear it</button><button class="pbtn" data-h="wsound">Sound it out</button><button class="pbtn" data-h="wsay">Say it with me</button></div>
     <p class="pnote">Build the word! Tap the parts in order:</p>
-    <div class="slots dv" id="hslots" style="--sw:56px">${parts.map(() => '<span></span>').join('')}</div>
-    <div class="tiles">${pool.map(p => `<button class="tile dv htile" data-ht="${esc(p)}">${esc(p)}</button>`).join('')}</div>
-    <div class="wfoot"><button class="pbtn alt" data-h="wprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="wnext">Next word</button></div>`;
+    <div class="slots ${c}" id="hslots">${parts.map(() => '<span></span>').join('')}</div>
+    <div class="tiles">${pool.map(p => `<button class="tile ${c} htile" data-ht="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    ${footer('wprev', 'wnext', 'Next word')}`;
   hWordHear();
 }
 async function hWordHear() {
   const run = ++hRun, [w, , rom, mean] = hWord();
-  bubbleSet(`${w} (${rom}) means “${mean}”`, 4000);
-  await speakHi(w, { rate: 0.7 }); if (run !== hRun) return;
-  await wait(300); await speakHi(w, { rate: 0.55 });
+  bubbleSet(mean ? `${w} (${rom}) means “${mean}”` : w, 4000);
+  await gSpeak(w, { rate: 0.7, rom }); if (run !== hRun) return;
+  await wait(300); await gSpeak(w, { rate: 0.55, rom });
 }
+const partSay = p => lg.partSay ? lg.partSay(p) : p;
 async function hWordSound() {
-  const run = ++hRun, [w, syl] = hWord(), parts = syl.split('-');
+  const run = ++hRun, [w, syl, rom] = hWord(), parts = syl.split('-');
   for (let i = 0; i < parts.length; i++) {
     if (run !== hRun || !$('hsyl')) return;
     hl($('hsyl'), i); bubbleSet(parts.slice(0, i + 1).join(' - ') + '…', 3000);
-    await speakHi(parts[i], { rate: 0.6 }); await wait(250);
+    await gSpeak(partSay(parts[i]), { rate: 0.6 }); await wait(250);
   }
   if (run !== hRun || !$('hsyl')) return;
   hl($('hsyl'), parts.map((_, i) => i)); bubbleSet(`${parts.join(' + ')} = ${w}!`, 3000);
-  await speakHi(w, { rate: 0.75 }); hl($('hsyl'), -1);
+  await gSpeak(w, { rate: 0.75, rom }); hl($('hsyl'), -1);
 }
-function hWordSay() { const [w, , rom] = hWord(); hSayIt(w, rom, [[w]]); }
+function hWordSay() { const [w, , rom] = hWord(); gSayIt(w, rom, [[w]]); }
 async function hTileTap(b) {
-  const parts = hWord()[1].split('-'), built = hWord()[2];
+  const [, syl, rom] = hWord(), parts = syl.split('-'), run = hRun;
   if (b.dataset.ht === parts[hFilled]) {
     b.disabled = true; b.classList.add('used');
     const sl = $('hslots').children[hFilled]; sl.textContent = b.dataset.ht; sl.classList.add('ok'); hFilled++;
-    if (hFilled === parts.length) { stars++; updStars(); spinT = 1; $('hslots').classList.add('win'); await speakHi(SHABASH()); say(`You built ${built}${nm()}! Amazing!`); }
-    else speakHi(b.dataset.ht, { rate: 0.7 });
+    hush();
+    if (hFilled === parts.length) { stars++; updStars(); spinT = 1; $('hslots').classList.add('win'); const p = lg.praise(); await gSpeak(p, { rom: lg.praiseRom }); if (run === hRun) say(`You built ${rom}${nm()}! Amazing!`); }
+    else gSpeak(partSay(b.dataset.ht), { rate: 0.7 });
   } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); bubbleSet('Oops! Try another part!', 2000); }
 }
+
 // ---- read
+const hStory = () => lg.reads[lg.st.ri % lg.reads.length];
 function hRead() {
   hStop();
-  const r = HREADS[hRi % HREADS.length], words = r.text.split(' ');
+  const r = hStory(), words = r.text.split(' '), c = lg.cls;
   $('hbody').innerHTML = `
-    <div class="rhead"><b class="dv">${esc(r.title)}</b><span class="lvl">${esc(r.en)}</span></div>
-    <p class="passage dv" id="hpass">${words.map((w, k) => `<button class="rw" data-hrw="${k}">${esc(w)}</button>`).join(' ')}</p>
-    <p class="pnote hmean" ${hMean ? '' : 'hidden'}>${esc(r.mean)}</p>
-    <div class="prow wrap"><button class="pbtn" data-h="rread">Read to me</button><button class="pbtn" data-h="rslow">Read slowly</button><button class="pbtn" data-h="rmine">My turn</button><button class="pbtn alt" data-h="rmean">${hMean ? 'Hide' : 'Show'} English</button></div>
-    <div class="quiz" id="hquiz" hidden><p class="qq dv">${esc(r.q[0])}</p><p class="pnote">${esc(r.q[1])}</p><div class="prow wrap">${r.q[2].map((o, k) => `<button class="pbtn dv" data-hopt="${k}">${esc(o)}</button>`).join('')}</div></div>
-    <div class="wfoot"><button class="pbtn alt" data-h="rprev">Back</button><span class="stars">★ ${stars}</span><button class="pbtn" data-h="rnext">Next story</button></div>`;
-  say(`${nmc()}let's read a Hindi story! Tap any word to hear it.`);
+    <div class="rhead"><b class="${c}">${esc(r.title)}</b><span class="lvl">${esc(r.en)}</span></div>
+    <p class="passage ${c}" id="hpass">${words.map((w, k) => `<button class="rw" data-hrw="${k}">${esc(w)}</button>`).join(' ')}</p>
+    ${r.mean ? `<p class="pnote hmean" ${hMean ? '' : 'hidden'}>${esc(r.mean)}</p>` : ''}
+    <div class="prow wrap"><button class="pbtn" data-h="rread">Read to me</button><button class="pbtn" data-h="rslow">Read slowly</button><button class="pbtn" data-h="rmine">My turn</button>${r.mean ? `<button class="pbtn alt" data-h="rmean">${hMean ? 'Hide' : 'Show'} English</button>` : ''}</div>
+    <div class="quiz" id="hquiz" hidden><p class="qq ${c}">${esc(r.q[0])}</p>${r.q[1] ? `<p class="pnote">${esc(r.q[1])}</p>` : ''}<div class="prow wrap">${r.q[2].map((o, k) => `<button class="pbtn ${c}" data-hopt="${k}">${esc(o)}</button>`).join('')}</div></div>
+    ${footer('rprev', 'rnext', 'Next story')}`;
+  say(`${nmc()}let's read ${lg === LANGS.en ? 'together' : `a ${lg.name} story`}! Tap any word to hear it.`);
 }
 const hws = () => [...document.querySelectorAll('#hpass .rw')];
 const hmark = (k, cls) => hws().forEach((e, j) => e.classList.toggle(cls, Array.isArray(k) ? k.includes(j) : j === k));
 const hclean = w => w.replace(/[।,.!?]/g, '');
-function hQuiz() { const q = $('hquiz'); if (!q) return; q.hidden = false; q.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const r = HREADS[hRi % HREADS.length]; speakHi(r.q[0]); bubbleSet(`${r.q[0]} (${r.q[1]})`, 5000); }
+function hQuiz() { const q = $('hquiz'); if (!q) return; q.hidden = false; q.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const r = hStory(); gSpeak(r.q[0]); bubbleSet(r.q[1] ? `${r.q[0]} (${r.q[1]})` : r.q[0], 5000); }
 async function hReadAloud(slow) {
-  const run = ++hRun, ws = hws(), r = HREADS[hRi % HREADS.length];
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const run = ++hRun, ws = hws(), r = hStory();
+  hush();
   if (slow) {
-    for (let k = 0; k < ws.length; k++) { if (run !== hRun || !$('hpass')) return; hmark(k, 'hi'); await speakHi(hclean(ws[k].textContent), { rate: 0.65 }); await wait(150); }
+    for (let k = 0; k < ws.length; k++) { if (run !== hRun || !$('hpass')) return; hmark(k, 'hi'); await gSpeak(hclean(ws[k].textContent), { rate: 0.65 }); await wait(150); }
   } else {
-    const sents = r.text.split('।').map(s => s.trim()).filter(Boolean); let base = 0;
-    for (const s of sents) {
+    const sents = r.text.match(/[^।.!?]+[।.!?]+/g) || [r.text]; let base = 0;
+    for (const sen of sents) {
       if (run !== hRun || !$('hpass')) return;
-      const n = s.split(' ').length, start = base; base += n; let k = 0;
-      bubbleSet(s + '।', 5000);
-      const tmr = setInterval(() => { if (k < n && run === hRun) { hmark(start + k, 'hi'); k++; } }, 420);
-      await speakHi(s, { rate: 0.75 }); clearInterval(tmr); await wait(250);
+      const s = sen.trim(), n = s.split(' ').length, start = base; base += n; let k = 0;
+      bubbleSet(s, 5000);
+      const step = () => { if (k < n && run === hRun) { hmark(start + k, 'hi'); k++; } };
+      step(); const tmr = setInterval(step, 420);
+      await gSpeak(s, { rate: 0.75 }); clearInterval(tmr); await wait(250);
     }
   }
   if (run !== hRun) return;
   hmark(-1, 'hi'); hQuiz();
 }
 async function hReadMine() {
-  const run = ++hRun, ws = hws(), target = ws.map(e => hclean(e.textContent));
+  const run = ++hRun, ws = hws(), target = ws.map(e => lg.norm(hclean(e.textContent)));
   hmark(-1, 'ok'); hmark(-1, 'miss');
-  if (micState.usable) {
-    await say(`Your turn${nm()}! Hold the microphone and read the Hindi story out loud.`); if (run !== hRun) return;
-    micState.lang = 'hi-IN'; let got = [];
-    const match = heard => { const hw = heard.split(/\s+/).map(hclean).filter(Boolean); got = []; let p = 0;
+  if (micState.usable && !micState.blocked) {
+    let got = [];
+    const match = heard => { const hw = heard.split(/\s+/).map(w => lg.norm(hclean(w))).filter(Boolean); got = []; let p = 0;
       hw.forEach(h => { for (let s = p; s < Math.min(p + 3, target.length); s++) if (target[s] === h) { got.push(s); p = s + 1; break; } }); hmark(got, 'ok'); };
-    micState.onInterim = match;
-    micState.onFinal = heard => { micState.lang = null; micState.onInterim = null; match(heard);
+    const check = heard => { micState.lang = null; micState.onInterim = null; match(heard);
       const miss = target.map((_, k) => k).filter(k => !got.includes(k)); hmark(miss, 'miss');
-      if (miss.length <= Math.ceil(target.length * 0.2)) { stars++; updStars(); spinT = 1; speakHi(SHABASH()); say(`Super Hindi reading${nm()}!`).then(hQuiz); }
+      if (miss.length <= Math.ceil(target.length * 0.2)) { stars++; updStars(); spinT = 1; gPraise(); say(`Super reading${nm()}!`).then(() => { if (run === hRun) hQuiz(); }); }
       else say(`Good try${nm()}! Tap the orange words to hear them, then try again.`); };
+    micState.lang = lg.code; micState.onInterim = match; micState.onFinal = check;
+    await say(`Your turn${nm()}! Hold the microphone and read the story out loud.`); if (run !== hRun || micState.on || micState.onFinal !== check) return;
     flashMic();
   } else {
     await say(`Your turn${nm()}! Read each word when it lights up.`);
     for (let k = 0; k < ws.length; k++) { if (run !== hRun || !$('hpass')) return; hmark(k, 'hi'); hmark([...Array(k).keys()], 'ok'); await wait(900 + ws[k].textContent.length * 80); }
     if (run !== hRun) return;
-    hmark(-1, 'hi'); hmark([...ws.keys()], 'ok'); stars++; updStars(); spinT = 1; await speakHi(SHABASH()); hQuiz();
+    hmark(-1, 'hi'); hmark([...ws.keys()], 'ok'); stars++; updStars(); spinT = 1; const p = lg.praise(); await gSpeak(p, { rom: lg.praiseRom }); if (run === hRun) hQuiz();
   }
 }
-function hindiClick(b) {
-  const d = b.dataset;
-  if (d.htab) { hindiOpen(d.htab); return true; }
-  if (d.hset) { hSet = d.hset; hLi = 0; hLetters(); return true; }
-  if (d.hwset) { hWSet = d.hwset; hWi = 0; hWords(); return true; }
-  if (d.hq) { hQSet = d.hq; hListen(); return true; }
+function gardenClick(b) {
+  const d = b.dataset, st = lg.st;
+  if (d.htab) { gardenOpen(lg.id, d.htab); return true; }
+  if (d.hset) { st.set = d.hset; st.li = 0; st.tab === 'write' ? hWrite() : hLetters(); return true; }
+  if (d.hwset) { st.wset = d.hwset; st.wi = 0; hWords(); return true; }
+  if (d.hq) { st.q = d.hq; hListen(); return true; }
   if (d.hpick !== undefined) { hPick(b); return true; }
-  if (d.hli !== undefined) { hLi = +d.hli; hLetters(); return true; }
+  if (d.hli !== undefined) { st.li = +d.hli; hLetters(); return true; }
   if (d.ht !== undefined) { hTileTap(b); return true; }
-  if (d.hrw !== undefined) { hRun++; hmark(+d.hrw, 'hi'); if ('speechSynthesis' in window) speechSynthesis.cancel(); speakHi(hclean(b.textContent), { rate: 0.7 }); return true; }
+  if (d.hrw !== undefined) { hRun++; hmark(+d.hrw, 'hi'); hush(); gSpeak(hclean(b.textContent), { rate: 0.7 }); return true; }
   if (d.hopt !== undefined) {
-    const r = HREADS[hRi % HREADS.length];
-    if (+d.hopt === r.q[3]) { b.classList.add('right'); stars++; updStars(); spinT = 1; speakHi('सही जवाब! ' + SHABASH()); bubbleSet(`Correct${nm()}! सही जवाब!`, 3000); }
+    const r = hStory();
+    if (+d.hopt === r.q[3]) { b.classList.add('right'); stars++; updStars(); spinT = 1; hush(); gSpeak(lg.correct); bubbleSet(`Correct${nm()}! ${lg.correct}`, 3000); }
     else { b.classList.add('wrong'); bubbleSet('Not quite! Read the story again and try another answer.', 3000); }
     return true;
   }
   const a = d.h; if (!a) return false;
-  const L = hList().length;
+  const go = (key, step, len, draw) => () => { st[key] = (st[key] + step + len) % len; draw(); };
+  const L = hList().length, letter = () => st.tab === 'write' ? hWrite() : hLetters();
   ({
-    lhear: hLetterHear, lsay: hLetterSay, lall: hPlayAll, lwrite: () => hindiOpen('write'),
+    lhear: hLetterHear, lsay: hLetterSay, lall: hPlayAll, lwrite: () => gardenOpen(lg.id, 'write'),
     qplay: () => hQPlay(0.7), qslow: () => hQPlay(0.45), qnext: hListen,
-    lnext: () => { hLi = (hLi + 1) % L; hTab === 'write' ? hWrite() : hLetters(); }, lprev: () => { hLi = (hLi - 1 + L) % L; hTab === 'write' ? hWrite() : hLetters(); },
-    tcheck: traceCheck, tshow: traceShow, tclear: () => { if (tr) { tr.ink.getContext('2d').clearRect(0, 0, tr.W, tr.W); traceRender(); } },
+    lnext: go('li', 1, L, letter), lprev: go('li', -1, L, letter),
+    tcheck: traceCheck, tshow: traceShow, tclear: traceClear,
     whear: hWordHear, wsound: hWordSound, wsay: hWordSay,
-    wnext: () => { hWi = (hWi + 1) % hWList().length; hWords(); }, wprev: () => { hWi = (hWi - 1 + hWList().length) % hWList().length; hWords(); },
+    wnext: go('wi', 1, hWList().length, hWords), wprev: go('wi', -1, hWList().length, hWords),
     rread: () => hReadAloud(false), rslow: () => hReadAloud(true), rmine: hReadMine,
     rmean: () => { hMean = !hMean; hRead(); },
-    rnext: () => { hRi = (hRi + 1) % HREADS.length; hRead(); }, rprev: () => { hRi = (hRi - 1 + HREADS.length) % HREADS.length; hRead(); }
+    rnext: go('ri', 1, lg.reads.length, hRead), rprev: go('ri', -1, lg.reads.length, hRead)
   })[a]?.();
+  return true;
+}
+
+// ================= MATHS GARDEN: numbers, counting, writing, sums, games =================
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const numName = n => n < 20 ? ONES[n] : n === 100 ? 'one hundred' : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+// [picture, one, many]
+const THINGS = [['🍎', 'apple', 'apples'], ['⭐', 'star', 'stars'], ['🦋', 'butterfly', 'butterflies'], ['🌸', 'flower', 'flowers'], ['🎈', 'balloon', 'balloons'], ['🐟', 'fish', 'fish'], ['🍌', 'banana', 'bananas'], ['⚽', 'ball', 'balls']];
+const SHAPES = {
+  circle: ['<circle cx="50" cy="50" r="42"/>', 'A circle is round, like a wheel.'],
+  square: ['<rect x="12" y="12" width="76" height="76"/>', 'A square has four sides that are all the same.'],
+  triangle: ['<polygon points="50,8 94,88 6,88"/>', 'A triangle has three sides.'],
+  rectangle: ['<rect x="3" y="25" width="94" height="50"/>', 'A rectangle has two long sides and two short sides.'],
+  star: ['<polygon points="50,5 61,38 96,38 68,59 78,93 50,73 22,93 32,59 4,38 39,38"/>', 'This star has five points.'],
+  oval: ['<ellipse cx="50" cy="50" rx="46" ry="30"/>', 'An oval is shaped like an egg.'],
+  heart: ['<path d="M50 90C20 66 6 50 6 32a22 22 0 0 1 44-8 22 22 0 0 1 44 8c0 18-14 34-44 58z"/>', 'A heart shape means love.'],
+  diamond: ['<polygon points="50,4 84,50 50,96 16,50"/>', 'A diamond has four sides and stands on a point.']
+};
+const NSETS = { low: ['1–20', 1, 20], mid: ['21–50', 21, 50], high: ['51–100', 51, 100] };
+let mTab = 'numbers', nSet = 'low', nCur = 1, cMax = '5', cN = 0, cDone = 0, cThing = THINGS[0], wNum = 1, sumOp = 'add', gKind = 'listen', mQ = null;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const aAn = w => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+const mix = a => a.sort(() => Math.random() - 0.5);
+// the right number and two near it
+function near(ans, min, max) { const s = new Set([ans]); while (s.size < 3) { const v = ans + rnd(-3, 3); if (v >= min && v <= max) s.add(v); } return mix([...s]); }
+function mathOpen(tab) {
+  stopActivity(); if (tab) mTab = tab;
+  const tabs = [['numbers', '🔢', 'Numbers'], ['count', '🍎', 'Count'], ['write', '✏️', 'Write'], ['sums', '➕', 'Sums'], ['games', '🎲', 'Games']];
+  openPanel('Maths Garden', `${tabBar(tabs, mTab, 'mtab', '')}<div id="hbody"></div>`);
+  ({ numbers: mNumbers, count: mCount, write: mWrite, sums: mSum, games: mGame })[mTab]();
+}
+// ---- numbers
+const tensText = n => { const t = Math.floor(n / 10), u = n % 10; return n < 10 ? '' : `${t} ten${t > 1 ? 's' : ''}${u ? ` and ${u} one${u > 1 ? 's' : ''}` : ''}`; };
+function numPicture(n) {
+  if (n <= 10) return `<div class="things mini">${'<span>🌸</span>'.repeat(n)}</div>`;
+  return `<div class="rods" aria-label="${tensText(n)}">${'<i class="rod"></i>'.repeat(Math.floor(n / 10))}<span class="units">${'<i></i>'.repeat(n % 10)}</span></div>`;
+}
+function mNumbers() { hStop(); const [, a, b] = NSETS[nSet]; if (nCur < a || nCur > b) nCur = a; mNumbersView(); mNumHear(); }
+function mNumbersView() {
+  const [, a, b] = NSETS[nSet];
+  $('hbody').innerHTML = `
+    ${segBar(Object.entries(NSETS).map(([k, [label]]) => [k, label]), nSet, 'mset')}
+    <div class="hcard"><div class="hbig num">${nCur}</div><div><div class="hrom">${numName(nCur)}</div><div class="pnote">${tensText(nCur)}</div></div></div>
+    ${numPicture(nCur)}
+    <div class="prow wrap"><button class="pbtn" data-m="nhear">Hear it</button><button class="pbtn" data-m="nsay">Say it</button><button class="pbtn" data-m="nall">${hPlaying ? 'Stop' : 'Count up'}</button><button class="pbtn" data-m="nwrite">Write it</button></div>
+    <div class="hgrid">${Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => `<button class="hl num ${n === nCur ? 'on' : ''}" data-mn="${n}">${n}</button>`).join('')}</div>
+    ${footer('nprev', 'nnext', 'Next number', 'm')}`;
+}
+function mNumHear() { hRun++; hush(); bubbleSet(`${nCur} … ${numName(nCur)}`, 3000); speak(numName(nCur), { rate: 0.75 }); }
+async function mCountUp() {
+  if (hPlaying) { hStop(); mNumbersView(); return; }
+  const run = hStop(), b = NSETS[nSet][2]; hPlaying = true;
+  for (let n = nCur; n <= b; n++) {
+    if (run !== hRun || !$('hbody')) return;
+    nCur = n; mNumbersView(); bubbleSet(`${n} … ${numName(n)}`, 3000);
+    await speak(numName(n), { rate: 0.85 }); await wait(450);
+  }
+  if (run !== hRun || !$('hbody')) return;
+  hPlaying = false; mNumbersView();
+}
+// the microphone may write a number as digits, or as a word that sounds the same
+function heardNumber(heard, n) {
+  const words = heard.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const alike = { 1: ['won'], 2: ['to', 'too'], 4: ['for', 'four'], 8: ['ate'] }[n] || [];
+  return words.split(' ').includes(String(n)) || alike.includes(words) || ` ${words} `.includes(` ${numName(n).replace('-', ' ')} `);
+}
+function mNumSay() {
+  const n = nCur; hStop(); mNumbersView();
+  sayBack({ show: numName(n), prompt: numName(n), lang: 'en-IN', hear: rate => speak(numName(n), { rate }), matches: h => heardNumber(h, n), praise: () => { const p = pick([`Well done${nm()}!`, 'Super counting!']); speak(p); return p; } });
+}
+// ---- answer buttons shared by counting, sums and games
+const answers = (opts, show = v => v, cls = '') => `<div class="listen pin ${opts.length === 3 ? 'three' : opts.length === 2 ? 'two' : ''} ${cls}">${opts.map((o, k) => `<button class="opt num" data-mpick="${k}" aria-label="${o}">${show(o)}</button>`).join('')}</div>`;
+function mPick(b) {
+  const q = mQ; if (!q || q.solved || b.disabled) return;
+  const got = q.opts[+b.dataset.mpick], run = ++hRun;
+  hush();
+  if (got === q.ans) { q.solved = true; b.classList.add('right'); stars++; updStars(); spinT = 1; q.done && q.done(); say(q.right); }
+  else { b.classList.add('wrong'); b.disabled = true; say(q.wrong(got)).then(() => { if (run === hRun && q.replay) q.replay(); }); }
+}
+// ---- count: tap each thing, then choose how many
+function mCount() {
+  hStop();
+  let n = rnd(1, +cMax); if (n === cN) n = n % +cMax + 1;
+  cN = n; cDone = 0; cThing = pick(THINGS);
+  const [pic, one, many] = cThing;
+  mQ = { opts: near(cN, 1, +cMax), ans: cN, right: `Yes! ${cap(numName(cN))} ${cN === 1 ? one : many}! Super counting${nm()}!`, wrong: () => `Let's check. Tap each ${one} and count again.` };
+  $('hbody').innerHTML = `
+    ${segBar([['5', '1 to 5'], ['10', '1 to 10'], ['20', '1 to 20']], cMax, 'mmax')}
+    <p class="pnote lnote">Tap each ${one} to count. How many ${many}?</p>
+    <div class="things">${Array.from({ length: cN }, (_, i) => `<button class="thing" data-mcount="${i}" aria-label="${one}">${pic}</button>`).join('')}</div>
+    ${answers(mQ.opts)}
+    ${footer('', 'cnext', 'Next one', 'm')}`;
+  say(`${nmc()}how many ${many}? Tap each one and count with me!`);
+}
+function mCountTap(b) {
+  if (b.classList.contains('counted')) return;
+  b.classList.add('counted'); cDone++; b.insertAdjacentHTML('beforeend', `<b>${cDone}</b>`);
+  hRun++; hush(); bubbleSet(`${cDone}`, 2500); speak(numName(cDone), { rate: 0.9 });
+}
+// ---- write numbers
+function mWrite() {
+  hStop();
+  $('hbody').innerHTML = `
+    <p class="pnote tracenote">Trace the number <b class="num">${wNum}</b> (“${numName(wNum)}”) with your finger:</p>
+    ${traceHtml(numName(wNum), 'm')}${footer('wprev', 'wnext', 'Next number', 'm')}`;
+  const n = wNum;
+  setupTrace(String(n), LANGS.en.font, true, () => say(pick([`Wonderful writing${nm()}! You wrote ${numName(n)}!`, `Perfect ${numName(n)}!`])));
+  say(`${nmc()}let's write the number ${numName(n)}!`);
+}
+// ---- sums with pictures
+function mSum() {
+  hStop();
+  const add = sumOp === 'add', [pic, one, many] = pick(THINGS);
+  const a = add ? rnd(1, 8) : rnd(2, 10), b = add ? rnd(1, Math.min(5, 10 - a)) : rnd(1, a - 1), ans = add ? a + b : a - b;
+  const count = n => `${numName(n)} ${n === 1 ? one : many}`;
+  const ask = add ? `${cap(count(a))}, and ${numName(b)} more. How many altogether?` : `${cap(count(a))}. Take away ${numName(b)}. How many are left?`;
+  const some = (n, away = 0) => Array.from({ length: n }, (_, i) => `<span class="${i >= n - away ? 'away' : 'left'}">${pic}</span>`).join('');
+  const eq = `${a} ${add ? '+' : '−'} ${b} =`;
+  const replay = () => { hush(); bubbleSet(ask, 5000); speak(ask, { rate: 0.85 }); };
+  mQ = { opts: near(ans, 1, 10), ans, replay: null, ask: replay, right: `Yes! ${cap(numName(a))} ${add ? 'plus' : 'take away'} ${numName(b)} makes ${numName(ans)}!`,
+    wrong: () => 'Not yet. Tap Count with me, and try again.', done: () => { $('eq').textContent = `${eq} ${ans}`; } };
+  $('hbody').innerHTML = `
+    ${segBar([['add', '➕ Add'], ['sub', '➖ Take away']], sumOp, 'msum')}
+    <div class="sum">${add ? `<div class="group">${some(a)}</div><b class="op">+</b><div class="group">${some(b)}</div>` : `<div class="group">${some(a, b)}</div>`}</div>
+    <div class="eq num" id="eq">${eq} ?</div>
+    ${answers(mQ.opts)}
+    <div class="prow wrap"><button class="pbtn" data-m="qplay">🔊 Hear it</button><button class="pbtn" data-m="scount">Count with me</button></div>
+    ${footer('', 'snext', 'Next sum', 'm')}`;
+  replay();
+}
+async function mSumCount() {
+  const run = ++hRun, els = [...document.querySelectorAll('.sum .left')];
+  hush(); els.forEach(e => e.classList.remove('on'));
+  for (let i = 0; i < els.length; i++) {
+    if (run !== hRun) return;
+    els[i].classList.add('on'); bubbleSet(`${i + 1}`, 2000);
+    await speak(numName(i + 1), { rate: 0.85 }); await wait(250);
+  }
+}
+// ---- games: listen, bigger or smaller, missing number, shapes
+function mGame() {
+  hStop();
+  const last = mQ && mQ.ans;
+  let head = '', show, ask, right, wrong, opts, ans, cls = '', prompt = '', done;
+  if (gKind === 'listen') {
+    opts = mix(Array.from({ length: 20 }, (_, i) => i + 1)).slice(0, 4); ans = pick(opts.filter(o => o !== last));
+    head = '<p class="pnote lnote">Listen, then tap the number you heard.</p>';
+    ask = () => { bubbleSet('Which number did you hear?', 3000); speak(numName(ans), { rate: 0.75 }); };
+    right = `Yes! That was ${numName(ans)}!`; wrong = v => `That is ${numName(v)}. Listen again!`;
+  } else if (gKind === 'compare') {
+    const big = Math.random() < 0.5; opts = mix(Array.from({ length: 10 }, (_, i) => i + 1)).slice(0, 2);
+    ans = big ? Math.max(...opts) : Math.min(...opts); const other = opts.find(o => o !== ans);
+    prompt = `Which number is ${big ? 'bigger' : 'smaller'}?`; show = v => `${v}<small>${'●'.repeat(v)}</small>`;
+    ask = () => { bubbleSet(prompt, 4000); speak(prompt, { rate: 0.85 }); };
+    right = `Yes! ${cap(numName(ans))} is ${big ? 'bigger' : 'smaller'} than ${numName(other)}!`; wrong = () => `Look at the dots. Which one has ${big ? 'more' : 'fewer'}?`;
+  } else if (gKind === 'missing') {
+    const from = rnd(1, 17), seq = [0, 1, 2, 3].map(i => from + i), gap = rnd(0, 3);
+    ans = seq[gap]; opts = near(ans, 1, 20); prompt = 'Which number is missing?';
+    head = `<div class="eq num" id="eq">${seq.map((v, i) => i === gap ? '?' : v).join(', ')}</div>`;
+    ask = () => { bubbleSet(prompt, 4000); speak(`${prompt} ${seq.map((v, i) => i === gap ? 'hmm' : numName(v)).join(', ')}.`, { rate: 0.8 }); };
+    right = `Yes! ${cap(seq.map(v => numName(v)).join(', '))}!`; wrong = () => 'Not that one. Count slowly and try again.';
+    done = () => { $('eq').textContent = seq.join(', '); };
+  } else {
+    opts = mix(Object.keys(SHAPES)).slice(0, 4); ans = pick(opts.filter(o => o !== last)); cls = 'shapes';
+    prompt = `Tap the ${ans}.`; show = v => `<svg viewBox="0 0 100 100" aria-hidden="true">${SHAPES[v][0]}</svg>`;
+    ask = () => { bubbleSet(prompt, 4000); speak(prompt, { rate: 0.8 }); };
+    right = `Yes! ${SHAPES[ans][1]}`; wrong = v => `That is ${aAn(v)}. Find the ${ans}.`;
+  }
+  const replay = () => { hush(); ask(); };
+  mQ = { opts, ans, right, wrong, done, replay: gKind === 'listen' ? replay : null, ask: replay };
+  $('hbody').innerHTML = `
+    ${segBar([['listen', 'Listen'], ['compare', 'Bigger'], ['missing', 'Missing'], ['shapes', 'Shapes']], gKind, 'mgame')}
+    ${prompt ? `<p class="qq">${prompt}</p>` : ''}${head}
+    <div class="prow wrap"><button class="pbtn" data-m="qplay">🔊 Play again</button></div>
+    ${answers(opts, show, cls)}
+    ${footer('', 'gnext', 'Next one', 'm')}`;
+  if (!voiceOn) bubbleSet(prompt || 'Tap the speaker button to turn my voice on, then play again.', 4000); else replay();
+}
+function mathClick(b) {
+  const d = b.dataset;
+  if (d.mtab) { mathOpen(d.mtab); return true; }
+  if (d.mset) { nSet = d.mset; mNumbers(); return true; }
+  if (d.mn) { nCur = +d.mn; mNumbers(); return true; }
+  if (d.mmax) { cMax = d.mmax; mCount(); return true; }
+  if (d.mcount !== undefined) { mCountTap(b); return true; }
+  if (d.msum) { sumOp = d.msum; mSum(); return true; }
+  if (d.mgame) { gKind = d.mgame; mGame(); return true; }
+  if (d.mpick !== undefined) { mPick(b); return true; }
+  const a = d.m; if (!a) return false;
+  const number = step => () => { const [, lo, hi] = NSETS[nSet]; nCur = lo + (nCur - lo + step + hi - lo + 1) % (hi - lo + 1); mNumbers(); };
+  const write = step => () => { wNum = (wNum + step + 21) % 21; mWrite(); };
+  const writing = mTab === 'write';
+  ({
+    nhear: mNumHear, nsay: mNumSay, nall: mCountUp, nwrite: () => { wNum = nCur <= 20 ? nCur : nCur % 10; mathOpen('write'); },
+    nnext: number(1), nprev: number(-1), cnext: mCount, snext: mSum, scount: mSumCount, gnext: mGame,
+    qplay: () => mQ && mQ.ask(),
+    wnext: write(1), wprev: write(-1), tcheck: traceCheck, tshow: traceShow, tclear: traceClear,
+    lhear: () => { if (writing) { hush(); bubbleSet(`${wNum} … ${numName(wNum)}`, 3000); speak(numName(wNum), { rate: 0.75 }); } }
+  })[a]?.();
+  return true;
+}
+
+// ================= LESSON MENU =================
+const LESSONS = [['en', 'Aa', 'English', 'en'], ['ml', 'അ', 'Malayalam', 'ml'], ['hi', 'अ', 'Hindi', 'dv'], ['maths', '123', 'Maths', 'num'], ['spell', '✏️', 'Spelling', ''], ['read', '📖', 'Reading', '']];
+function learnOpen() {
+  stopActivity();
+  openPanel("Let's learn!", `<div class="menu">${LESSONS.map(([k, top, label, c]) => `<button class="pbtn" data-go="${k}"><span class="${c}" aria-hidden="true">${top}</span>${label}</button>`).join('')}</div>`);
+  say(`What shall we learn today${nm()}?`);
+}
+function menuClick(b) {
+  const k = b.dataset.go; if (!k) return false;
+  if (k === 'maths') mathOpen(); else if (k === 'spell') wordsOpen(); else if (k === 'read') readOpen(); else gardenOpen(k);
   return true;
 }
 
@@ -1524,7 +1958,7 @@ function flashMic() { const m = $('mic'); m.classList.remove('nudge'); void m.of
 }
 
 // ---------- UI
-const chipQs = ["Tell me a story", "Let's learn words", "Reading practice", "Learn Hindi", "Sing a song!", "Are you hungry?", "What's your name?", "Can you dance?", "Tell me a joke", "How do you fly?", "Were you a caterpillar?", "Why are you red and pink?", "Where do you live?", "How do you taste?", "Are you sleepy?"];
+const chipQs = ["Let's learn!", "Learn English", "Learn Malayalam", "Learn Hindi", "Learn Maths", "Tell me a story", "Let's learn words", "Reading practice", "Sing a song!", "Are you hungry?", "What's your name?", "Can you dance?", "Tell me a joke", "How do you fly?", "Were you a caterpillar?", "Why are you red and pink?", "Where do you live?", "How do you taste?", "Are you sleepy?"];
 $('chips').innerHTML = chipQs.map((q, i) => `<button class="chip" type="button" data-i="${i}">${q}</button>`).join('');
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) ask(chipQs[+b.dataset.i]); });
 function ask(q) {
